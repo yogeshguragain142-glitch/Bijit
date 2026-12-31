@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -203,6 +202,7 @@
       gap: 10px;
       cursor: pointer;
       user-select: none;
+      -webkit-user-select: none;
     }
     .brand-logo {
       width: 40px;
@@ -487,6 +487,7 @@
       color: #a7f3d0;
       font-size: 11.5px;
       margin-top: 7px;
+      line-height: 1.45;
     }
 
     /* Buttons */
@@ -522,6 +523,10 @@
       background: linear-gradient(135deg, #25D366, #128C7E);
       color: #fff;
       box-shadow: 0 8px 20px rgba(37, 211, 102, 0.32);
+    }
+    .btn-wa.sent {
+      background: linear-gradient(135deg, #059669, #047857);
+      border-color: rgba(167, 243, 208, 0.55);
     }
     .btn-upi {
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
@@ -751,6 +756,9 @@
       box-shadow: 0 10px 26px rgba(0,0,0,0.45);
       max-width: min(255px, calc(100vw - 24px));
     }
+    body.preview-mode .vinyl-bar {
+      max-width: min(228px, calc(100vw - 108px));
+    }
     .vinyl-disc {
       width: 36px;
       height: 36px;
@@ -764,7 +772,7 @@
     .vinyl-meta { min-width: 0; flex: 1; line-height: 1.15; }
     .vinyl-title { font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .vinyl-progress { height: 2px; width: 100%; background: rgba(255,255,255,0.2); border-radius: 99px; overflow: hidden; margin-top: 3px; }
-    .vinyl-progress i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .vinyl-progress i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.2s linear; }
     .v-btn {
       width: 29px;
       height: 29px;
@@ -1187,7 +1195,7 @@
       background: rgba(0,0,0,0.34);
       margin-bottom: 12px;
     }
-    .modal-tabs-3 { grid-template-columns: repeat(3, 1fr); }
+    .modal-tabs-4 { grid-template-columns: repeat(4, 1fr); gap: 4px; }
     .modal-tab {
       min-height: 39px;
       border: none;
@@ -1195,9 +1203,10 @@
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
+      padding: 4px;
     }
     .modal-tab.active {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -1222,6 +1231,13 @@
       font-size: 12px;
       margin: 8px 0;
     }
+    .wa-both-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 13px;
+      background: rgba(37, 211, 102, 0.09);
+      border: 1px solid rgba(37, 211, 102, 0.34);
+    }
     .order-item {
       padding: 10px 11px;
       border-radius: 12px;
@@ -1241,6 +1257,136 @@
     .status-pending { background: rgba(251, 191, 36, 0.2); color: #fde68a; }
     .status-approved { background: rgba(52, 211, 153, 0.2); color: #a7f3d0; }
     .status-rejected { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+
+    /* Admin-Only Live Views Styles */
+    .live-hero-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(243, 200, 107, 0.12));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .live-pulse-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #a7f3d0;
+      letter-spacing: 0.4px;
+    }
+    .live-pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: livePulse 1.6s infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .live-big-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+      color: #fff;
+      margin: 4px 0 3px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .kpi-box {
+      padding: 10px 7px;
+      border-radius: 13px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.13);
+      text-align: center;
+    }
+    .kpi-box strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .kpi-box span {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.2;
+      display: block;
+    }
+    .mini-chart {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 94px;
+      padding: 10px 8px 7px;
+      border-radius: 13px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 10px;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 4px;
+    }
+    .bar-val {
+      font-size: 9.5px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1;
+    }
+    .bar-fill {
+      width: 100%;
+      max-width: 24px;
+      min-height: 4px;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%);
+      transition: height 0.3s ease;
+    }
+    .bar-lbl {
+      font-size: 9px;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 6px;
+      font-size: 11.5px;
+    }
+    .stat-row-title {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .stat-row-sub {
+      font-size: 10px;
+      color: var(--muted);
+    }
 
     .divider {
       display: flex;
@@ -1357,8 +1503,8 @@
         </div>
         <div class="field">
           <label for="inpWa">Your WhatsApp Number (Optional)</label>
-          <input id="inpWa" class="input" type="tel" inputmode="tel" placeholder="e.g. 919876543210" maxlength="16" />
-          <div class="hint">Include country code (like 91xxxxxxxxxx) for direct WhatsApp reply.</div>
+          <input id="inpWa" class="input" type="tel" inputmode="tel" placeholder="e.g. 9876543210" maxlength="16" />
+          <div class="hint">10-digit Indian number automatically +91 ke saath link ho jaayega direct WhatsApp reply ke liye.</div>
         </div>
         <div class="field">
           <label for="inpHeadline">Optional Gift Headline</label>
@@ -1697,11 +1843,23 @@
             <label for="inpUtr">Payment UTR / Transaction ID (12 digits)</label>
             <input id="inpUtr" class="input" type="text" placeholder="e.g. 436512345678" maxlength="30" />
           </div>
-          <button type="button" id="btnSubmitOrder" class="btn btn-primary" style="width:100%; margin-bottom:8px;">✅ Request 5 Credits</button>
-          <div class="hint" style="text-align:center; margin-bottom:6px;">Screenshot bhejne ke liye WhatsApp chuno:</div>
-          <div class="row-2" style="gap:7px;">
-            <a id="btnPayWa" class="btn btn-wa btn-sm" target="_blank" rel="noopener" style="width:100%; min-height:38px;">💬 WA 1 (6901437800)</a>
-            <a id="btnPayWa2" class="btn btn-wa btn-sm" target="_blank" rel="noopener" style="width:100%; min-height:38px;">💬 WA 2 (9957319686)</a>
+          <button type="button" id="btnSubmitOrder" class="btn btn-primary" style="width:100%;">✅ Request 5 Credits</button>
+
+          <div id="orderJustSubmitted" class="notice-ok hidden">
+            ✓ Request save ho gaya! Ab neeche button dabakar <strong>dono WhatsApp numbers (9957319686 &amp; 6901437800)</strong> par payment screenshot bhej dein.
+          </div>
+
+          <div class="wa-both-box">
+            <div style="font-size:11px; color:#a7f3d0; font-weight:600; text-align:center; margin-bottom:7px;">
+              Dono numbers par WhatsApp message bhejein (fast approval):
+            </div>
+            <button type="button" id="btnPayBoth" class="btn btn-wa" style="width:100%; margin-bottom:7px; min-height:42px; font-size:12.5px;">
+              📲 Dono Ko Bhejo (1/2: 9957319686)
+            </button>
+            <div class="row-2" style="gap:7px;">
+              <a id="btnPayWa" class="btn btn-wa btn-sm" target="_blank" rel="noopener" style="width:100%; min-height:38px;">💬 WA 1 (9957319686)</a>
+              <a id="btnPayWa2" class="btn btn-wa btn-sm" target="_blank" rel="noopener" style="width:100%; min-height:38px;">💬 WA 2 (6901437800)</a>
+            </div>
           </div>
         </div>
 
@@ -1749,6 +1907,7 @@
 
   <!-- ========================
        HIDDEN ADMIN PANEL (Logo 5x tap or ?admin=1)
+       Live Views & Analytics visible ONLY here after Admin PIN!
        ======================== -->
   <div id="adminModal" class="modal-bg hidden">
     <div class="modal-box">
@@ -1760,20 +1919,78 @@
       <div id="adminLockBox">
         <div class="field">
           <label for="inpAdminPin">Enter Admin PIN</label>
-          <input id="inpAdminPin" class="input" type="password" inputmode="numeric" placeholder="••••" />
+          <input id="inpAdminPin" class="input" type="password" inputmode="numeric" placeholder="••••••" />
         </div>
         <button type="button" id="btnAdminLogin" class="btn btn-primary" style="width:100%;">Unlock Admin Panel</button>
-        <div class="hint" style="margin-top:8px;">Default PIN code <code>APP_CONFIG.ADMIN_PIN</code> mein set hai — launch se pehle badal lena.</div>
+        <div class="hint" style="margin-top:8px;">🔒 Sirf Admin ke liye — PIN daal kar Live Views, Orders aur Redeem Codes manage karein.</div>
       </div>
 
       <div id="adminDash" class="hidden">
-        <div class="modal-tabs modal-tabs-3">
-          <button type="button" class="modal-tab active" data-atab="orders">Orders</button>
+        <div class="modal-tabs modal-tabs-4">
+          <button type="button" class="modal-tab active" data-atab="live">🟢 Live</button>
+          <button type="button" class="modal-tab" data-atab="orders">Orders</button>
           <button type="button" class="modal-tab" data-atab="codes">Codes</button>
           <button type="button" class="modal-tab" data-atab="manual">Manual</button>
         </div>
 
-        <div id="aPaneOrders">
+        <!-- ADMIN ONLY LIVE VIEWS & STATS -->
+        <div id="aPaneLive">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:9px;">
+            <span class="live-pulse-badge"><i class="live-pulse-dot"></i> AUTO-REFRESH (8s)</span>
+            <button type="button" id="btnAdminLiveRefresh" class="btn btn-secondary btn-sm">↻ Refresh</button>
+          </div>
+
+          <div class="live-hero-card">
+            <div>
+              <div style="font-size:11px; color:#a7f3d0; font-weight:600;">👀 Abhi Live Online (Admin Only)</div>
+              <div class="live-big-num" id="stOnline">0</div>
+              <div style="font-size:11px; color:rgba(255,245,240,0.82);" id="stOnlineSplit">Creator: 0 • Surprise: 0</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="status-pill status-approved" style="margin-bottom:4px;">🔒 Private</div>
+              <div class="hint" style="margin:0; font-size:10px;" id="stLastSync">Loading...</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <strong id="stTotalViews">0</strong>
+              <span>Total Views</span>
+            </div>
+            <div class="kpi-box">
+              <strong id="stTodayViews">0</strong>
+              <span>Today Views</span>
+            </div>
+            <div class="kpi-box">
+              <strong id="stSurpriseViews">0</strong>
+              <span>Surprise Opens</span>
+            </div>
+            <div class="kpi-box">
+              <strong id="stTotalGifts">0</strong>
+              <span>Gifts Created</span>
+            </div>
+            <div class="kpi-box">
+              <strong id="stTotalUsers">0</strong>
+              <span>Unique Users</span>
+            </div>
+            <div class="kpi-box">
+              <strong id="stPendingOrders" style="color:#fde68a;">0</strong>
+              <span>Pending ₹10</span>
+            </div>
+          </div>
+
+          <div class="divider" style="margin-top:6px;">Pichhle 7 Din ke Views (IST)</div>
+          <div id="stMiniChart" class="mini-chart"></div>
+
+          <div class="divider">Abhi Active Visitors</div>
+          <div id="stActiveList" style="max-height:110px; overflow-y:auto;"></div>
+
+          <div class="divider">Top Viewed Surprises</div>
+          <div id="stTopGifts" style="max-height:150px; overflow-y:auto;"></div>
+          <div class="hint" style="margin-top:8px; text-align:center;">🔒 Yeh live view stats sirf Admin Panel ke andar dikhte hain.</div>
+        </div>
+
+        <div id="aPaneOrders" class="hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <span style="font-size:12px; color:var(--muted);" id="adminOrderSummary">Loading orders...</span>
             <button type="button" id="btnAdminReload" class="btn btn-secondary btn-sm">↻ Reload</button>
@@ -1850,12 +2067,12 @@
       PACK_CREDITS: 5,           // 5 credits
       REFERRAL_BONUS: 3,         // 1 refer = 3 free credits
 
-      // Client Payment Details
+      // Client Payment & Admin Details
       UPI_ID: "Jogesh1@fam",
       UPI_NAME: "DilSe Surprise",
-      OWNER_WHATSAPP: "916901437800",   // Pehla WhatsApp number
-      OWNER_WHATSAPP_2: "919957319686", // Dusra WhatsApp number
-      ADMIN_PIN: "2580"                 // Logo par 5 baar tap karke ya ?admin=1 se khulega
+      OWNER_WHATSAPP: "919957319686",   // WA 1: 9957319686
+      OWNER_WHATSAPP_2: "916901437800", // WA 2: 6901437800
+      ADMIN_PIN: "708638"               // Logo par 5 baar tap karke ya ?admin=1 se khulega
     };
 
     const getDbBase = () => (APP_CONFIG.FIREBASE_DB_URL || '').trim().replace(/\/:null\/?$/i, '').replace(/\/+$/, '');
@@ -1863,7 +2080,7 @@
     const dbEndpoint = (id) => dbUrl(`${APP_CONFIG.DB_PATH}/${encodeURIComponent(id)}`);
 
     /* ========================
-       SECURITY HELPERS (XSS / URL)
+       SECURITY & FORMAT HELPERS
        ======================== */
     function escapeHtml(str) {
       return String(str ?? '')
@@ -1901,6 +2118,12 @@
       return d.length === 10 ? '91' + d : d;
     }
 
+    function displayWaNumber(raw) {
+      const d = (raw || '').replace(/\D/g, '');
+      if (d.length === 12 && d.startsWith('91')) return d.slice(2);
+      return d;
+    }
+
     function genShortId(prefix = 'ds-') {
       const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
       let out = prefix;
@@ -1916,9 +2139,155 @@
     }
 
     function fmtSec(s) {
-      const n = Math.max(0, Math.floor(s || 0));
-      return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+      const n = Number(s);
+      if (!Number.isFinite(n) || n < 0) return '0:00';
+      const total = Math.floor(n);
+      return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
     }
+
+    function splitGraphemes(str) {
+      const s = String(str || '');
+      try {
+        if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+          return Array.from(new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s), x => x.segment);
+        }
+      } catch (e) {}
+      return Array.from(s);
+    }
+
+    function getIstDateKey(offsetDays = 0) {
+      const base = new Date(Date.now() + offsetDays * 86400000);
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(base);
+      } catch (e) {
+        return new Date(base.getTime() + 330 * 60000).toISOString().slice(0, 10);
+      }
+    }
+
+    function fmtAgo(ts) {
+      if (!ts) return '-';
+      const diff = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diff < 12) return 'Just now';
+      if (diff < 60) return `${diff}s ago`;
+      const m = Math.floor(diff / 60);
+      if (m < 60) return `${m}m ago`;
+      const h = Math.floor(m / 60);
+      if (h < 24) return `${h}h ago`;
+      return `${Math.floor(h / 24)}d ago`;
+    }
+
+    function lsGet(key, fallback = '') {
+      try { return localStorage.getItem(key) ?? fallback; } catch (e) { return fallback; }
+    }
+    function lsSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    /* ========================
+       SILENT LIVE VIEW & PRESENCE TRACKER
+       (Public UI shows ZERO view numbers — Admin Panel only!)
+       ======================== */
+    const LiveTracker = {
+      sessionId: genShortId('s-'),
+      page: 'creator',
+      giftId: '',
+      timer: null,
+      started: false,
+
+      start(page, giftId = '') {
+        this.page = page || 'creator';
+        this.giftId = giftId || '';
+        if (this.started) {
+          this.pingPresence();
+          return;
+        }
+        this.started = true;
+        this.countView(this.page);
+        this.pingPresence();
+
+        this.timer = setInterval(() => {
+          if (!document.hidden) this.pingPresence();
+        }, 25000);
+
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) this.pingPresence();
+        });
+        window.addEventListener('pagehide', () => this.removePresence());
+      },
+
+      setPage(page, giftId = '') {
+        this.page = page || 'creator';
+        this.giftId = giftId || '';
+        this.pingPresence();
+      },
+
+      countView(page) {
+        if (!getDbBase()) return;
+        const inc = { '.sv': { increment: 1 } };
+        const summaryBody = {
+          totalViews: inc,
+          lastVisitAt: { '.sv': 'timestamp' }
+        };
+        if (page === 'surprise') summaryBody.surpriseViews = inc;
+        else summaryBody.creatorViews = inc;
+
+        fetch(dbUrl('stats/summary'), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(summaryBody)
+        }).catch(() => {});
+
+        const dayKey = getIstDateKey(0);
+        const dayBody = { views: inc };
+        if (page === 'surprise') dayBody.surprise = inc;
+        else dayBody.creator = inc;
+
+        fetch(dbUrl(`stats/daily/${encodeURIComponent(dayKey)}`), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(dayBody)
+        }).catch(() => {});
+      },
+
+      recordGiftOpen(giftId, gift) {
+        if (!getDbBase() || !giftId) return;
+        const safeLabel = gift?.partner
+          ? `${String(gift.partner).slice(0, 18)} ← ${String(gift.sender || '').slice(0, 18)}`.trim()
+          : giftId;
+        fetch(dbUrl(`stats/giftViews/${encodeURIComponent(giftId)}`), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            views: { '.sv': { increment: 1 } },
+            lastAt: { '.sv': 'timestamp' },
+            label: safeLabel
+          })
+        }).catch(() => {});
+      },
+
+      pingPresence() {
+        if (!getDbBase()) return;
+        fetch(dbUrl(`stats/presence/${encodeURIComponent(this.sessionId)}`), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ts: { '.sv': 'timestamp' },
+            page: this.page,
+            giftId: this.giftId || ''
+          })
+        }).catch(() => {});
+      },
+
+      removePresence() {
+        if (!getDbBase()) return;
+        try {
+          fetch(dbUrl(`stats/presence/${encodeURIComponent(this.sessionId)}`), {
+            method: 'DELETE',
+            keepalive: true
+          }).catch(() => {});
+        } catch (e) {}
+      }
+    };
 
     /* ========================
        USER WALLET, CREDITS & REFERRALS
@@ -1939,20 +2308,23 @@
       referredBy: '',
       createdAt: 0
     };
+    let walletReadyPromise = null;
+    let lastSubmittedOrder = { utr: '', oid: '' };
+    let waSentState = { wa1: false, wa2: false };
 
     function saveWalletCache() {
-      try { localStorage.setItem(LS_KEYS.user, JSON.stringify(userWallet)); } catch (e) {}
+      lsSet(LS_KEYS.user, JSON.stringify(userWallet));
     }
 
     function getMyOrderIds() {
-      try { return JSON.parse(localStorage.getItem(LS_KEYS.myOrders) || '[]'); } catch (e) { return []; }
+      try { return JSON.parse(lsGet(LS_KEYS.myOrders, '[]')); } catch (e) { return []; }
     }
 
     function addMyOrderId(oid) {
       const list = getMyOrderIds();
       if (!list.includes(oid)) {
         list.unshift(oid);
-        try { localStorage.setItem(LS_KEYS.myOrders, JSON.stringify(list.slice(0, 15))); } catch (e) {}
+        lsSet(LS_KEYS.myOrders, JSON.stringify(list.slice(0, 15)));
       }
     }
 
@@ -1961,7 +2333,57 @@
     }
 
     function getReferralLink() {
-      return `${getBaseAppUrl()}?ref=${encodeURIComponent(userWallet.refCode)}`;
+      const code = userWallet.refCode || '';
+      return code ? `${getBaseAppUrl()}?ref=${encodeURIComponent(code)}` : getBaseAppUrl();
+    }
+
+    function getPaymentWaUrls() {
+      const wa1 = formatWaDigits(APP_CONFIG.OWNER_WHATSAPP);
+      const wa2 = formatWaDigits(APP_CONFIG.OWNER_WHATSAPP_2);
+      const typedUtr = ($('inpUtr')?.value || '').trim();
+      const activeUtr = typedUtr || lastSubmittedOrder.utr;
+      const ordLine = (!typedUtr && lastSubmittedOrder.oid) ? `\nOrder ID: ${lastSubmittedOrder.oid}` : '';
+      const payMsg = `Hi! Maine DilSe 5-Credits pack ke liye ₹${APP_CONFIG.PACK_PRICE_INR} pay kiye hain.\nUser ID: ${userWallet.uid || 'new-user'}${ordLine}\nUTR: ${activeUtr || '(screenshot attached)'}\nPlease credits add kar dijiye 🙏`;
+      return {
+        wa1,
+        wa2,
+        d1: displayWaNumber(wa1),
+        d2: displayWaNumber(wa2),
+        url1: wa1 ? `https://wa.me/${wa1}?text=${encodeURIComponent(payMsg)}` : `https://wa.me/?text=${encodeURIComponent(payMsg)}`,
+        url2: wa2 ? `https://wa.me/${wa2}?text=${encodeURIComponent(payMsg)}` : `https://wa.me/?text=${encodeURIComponent(payMsg)}`
+      };
+    }
+
+    function updateWaBothUi() {
+      const info = getPaymentWaUrls();
+      const btnBoth = $('btnPayBoth');
+      const btn1 = $('btnPayWa');
+      const btn2 = $('btnPayWa2');
+
+      if (btn1) {
+        btn1.href = info.url1;
+        btn1.classList.toggle('sent', waSentState.wa1);
+        btn1.textContent = `${waSentState.wa1 ? '✓' : '💬'} WA 1 (${info.d1})`;
+      }
+      if (btn2) {
+        btn2.classList.toggle('hidden', !info.wa2);
+        btn2.href = info.url2;
+        btn2.classList.toggle('sent', waSentState.wa2);
+        btn2.textContent = `${waSentState.wa2 ? '✓' : '💬'} WA 2 (${info.d2})`;
+      }
+      if (btnBoth) {
+        btnBoth.classList.toggle('hidden', !info.wa1 || !info.wa2);
+        if (!waSentState.wa1) {
+          btnBoth.classList.remove('sent');
+          btnBoth.textContent = `📲 Dono Ko Bhejo (1/2: ${info.d1})`;
+        } else if (!waSentState.wa2) {
+          btnBoth.classList.remove('sent');
+          btnBoth.textContent = `📲 Ab WA 2 par Bhejo (2/2: ${info.d2}) →`;
+        } else {
+          btnBoth.classList.add('sent');
+          btnBoth.textContent = `✅ Dono ko open ho gaya! (Dobara bhejo)`;
+        }
+      }
     }
 
     function updateCreditUI() {
@@ -2004,68 +2426,60 @@
       const upiHref = `upi://pay?pa=${safeUpiPa}&pn=${encodeURIComponent(APP_CONFIG.UPI_NAME)}&am=${APP_CONFIG.PACK_PRICE_INR}&cu=INR&tn=${encodeURIComponent('DilSe-' + (userWallet.uid || 'user'))}`;
       $('btnPayUpi').href = upiHref;
 
-      const ownerWa1 = formatWaDigits(APP_CONFIG.OWNER_WHATSAPP);
-      const ownerWa2 = formatWaDigits(APP_CONFIG.OWNER_WHATSAPP_2);
-      const utr = ($('inpUtr')?.value || '').trim();
-      const payMsg = `Hi! Maine DilSe 5-Credits pack ke liye ₹${APP_CONFIG.PACK_PRICE_INR} pay kiye hain.\nUser ID: ${userWallet.uid}\nUTR: ${utr || '(screenshot attached)'}\nPlease credits add kar dijiye 🙏`;
-      $('btnPayWa').href = ownerWa1 ? `https://wa.me/${ownerWa1}?text=${encodeURIComponent(payMsg)}` : `https://wa.me/?text=${encodeURIComponent(payMsg)}`;
-      if ($('btnPayWa2')) {
-        $('btnPayWa2').classList.toggle('hidden', !ownerWa2);
-        if (ownerWa2) $('btnPayWa2').href = `https://wa.me/${ownerWa2}?text=${encodeURIComponent(payMsg)}`;
-      }
+      updateWaBothUi();
     }
 
-    async function initWallet() {
-      const urlRef = (new URLSearchParams(location.search).get('ref') || '').trim().toUpperCase();
-      let uid = '';
-      let isNewDevice = false;
-      try { uid = localStorage.getItem(LS_KEYS.uid) || ''; } catch (e) {}
+    function initWallet() {
+      if (walletReadyPromise) return walletReadyPromise;
+      walletReadyPromise = (async () => {
+        const urlRef = (new URLSearchParams(location.search).get('ref') || '').trim().toUpperCase();
+        let uid = lsGet(LS_KEYS.uid, '');
+        let isNewDevice = false;
 
-      if (!uid) {
-        isNewDevice = true;
-        uid = genShortId('u-');
-        userWallet = {
-          uid,
-          refCode: genCode('R-', 5),
-          credits: APP_CONFIG.INITIAL_FREE_CREDITS,
-          used: 0,
-          refCount: 0,
-          referredBy: '',
-          createdAt: Date.now()
-        };
-        try { localStorage.setItem(LS_KEYS.uid, uid); } catch (e) {}
-        saveWalletCache();
-      } else {
-        try {
-          const cached = JSON.parse(localStorage.getItem(LS_KEYS.user) || 'null');
-          if (cached && cached.uid === uid) userWallet = { ...userWallet, ...cached };
-          else userWallet.uid = uid;
-          if (!userWallet.refCode) userWallet.refCode = genCode('R-', 5);
-        } catch (e) {
-          userWallet.uid = uid;
-          userWallet.refCode = genCode('R-', 5);
+        if (!uid) {
+          isNewDevice = true;
+          uid = genShortId('u-');
+          userWallet = {
+            uid,
+            refCode: genCode('R-', 5),
+            credits: APP_CONFIG.INITIAL_FREE_CREDITS,
+            used: 0,
+            refCount: 0,
+            referredBy: '',
+            createdAt: Date.now()
+          };
+          lsSet(LS_KEYS.uid, uid);
+          saveWalletCache();
+        } else {
+          try {
+            const cached = JSON.parse(lsGet(LS_KEYS.user, 'null'));
+            if (cached && cached.uid === uid) userWallet = { ...userWallet, ...cached };
+            else userWallet.uid = uid;
+            if (!userWallet.refCode) userWallet.refCode = genCode('R-', 5);
+          } catch (e) {
+            userWallet.uid = uid;
+            userWallet.refCode = genCode('R-', 5);
+          }
         }
-      }
-      updateCreditUI();
+        updateCreditUI();
 
-      // Sync with Firebase
-      await syncWalletFromCloud(isNewDevice);
+        await syncWalletFromCloud(isNewDevice);
 
-      // Process Referral Bonus if new user came via ?ref=CODE
-      if (urlRef && isNewDevice && !localStorage.getItem(LS_KEYS.refClaimed)) {
-        await processReferralArrival(urlRef);
-      }
-      // Clean ?ref= from URL bar softly so reload doesn't look messy
-      if (urlRef && !new URLSearchParams(location.search).get('id')) {
-        try { history.replaceState(null, '', getBaseAppUrl()); } catch (e) {}
-      }
+        if (urlRef && isNewDevice && !lsGet(LS_KEYS.refClaimed, '')) {
+          await processReferralArrival(urlRef);
+        }
+        if (urlRef && !new URLSearchParams(location.search).get('id')) {
+          try { history.replaceState(null, '', getBaseAppUrl()); } catch (e) {}
+        }
+      })();
+      return walletReadyPromise;
     }
 
     async function syncWalletFromCloud(createIfMissing = false, showToast = false) {
-      if (!userWallet.uid) return;
+      if (!userWallet.uid || !getDbBase()) return;
       try {
         const res = await fetch(dbUrl(`users/${encodeURIComponent(userWallet.uid)}`));
-        if (!res.ok) return;
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const remote = await res.json();
         if (remote && typeof remote === 'object') {
           const prevCredits = Number(userWallet.credits) || 0;
@@ -2073,12 +2487,12 @@
             ...userWallet,
             ...remote,
             uid: userWallet.uid,
+            refCode: remote.refCode || userWallet.refCode || genCode('R-', 5),
             credits: Number(remote.credits ?? userWallet.credits) || 0,
             used: Number(remote.used ?? userWallet.used) || 0,
             refCount: Number(remote.refCount ?? userWallet.refCount) || 0
           };
           saveWalletCache();
-          // Ensure referral code mapping exists
           if (userWallet.refCode) {
             fetch(dbUrl(`referrals/${encodeURIComponent(userWallet.refCode)}`), {
               method: 'PUT',
@@ -2100,11 +2514,13 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(userWallet)
           });
-          await fetch(dbUrl(`referrals/${encodeURIComponent(userWallet.refCode)}`), {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ uid: userWallet.uid })
-          });
+          if (userWallet.refCode) {
+            await fetch(dbUrl(`referrals/${encodeURIComponent(userWallet.refCode)}`), {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ uid: userWallet.uid })
+            });
+          }
           if (showToast) toast(`Balance synced: ${userWallet.credits} Credits`);
         }
       } catch (e) {
@@ -2114,7 +2530,7 @@
     }
 
     async function processReferralArrival(refCode) {
-      if (!refCode || refCode === userWallet.refCode) return;
+      if (!refCode || refCode === userWallet.refCode || !getDbBase()) return;
       try {
         const mapRes = await fetch(dbUrl(`referrals/${encodeURIComponent(refCode)}`));
         if (!mapRes.ok) return;
@@ -2122,33 +2538,29 @@
         const refUid = mapData?.uid;
         if (!refUid || refUid === userWallet.uid) return;
 
-        // Check duplicate device reward
         const dupRes = await fetch(dbUrl(`users/${encodeURIComponent(refUid)}/referredUsers/${encodeURIComponent(userWallet.uid)}`));
         const already = dupRes.ok ? await dupRes.json() : null;
         if (already) {
-          try { localStorage.setItem(LS_KEYS.refClaimed, '1'); } catch (e) {}
+          lsSet(LS_KEYS.refClaimed, '1');
           return;
         }
 
-        // Fetch referrer latest wallet & award +3 credits
-        const refRes = await fetch(dbUrl(`users/${encodeURIComponent(refUid)}`));
-        if (!refRes.ok) return;
-        const refUser = await refRes.json();
-        if (!refUser) return;
-
-        await fetch(dbUrl(`users/${encodeURIComponent(refUid)}/referredUsers/${encodeURIComponent(userWallet.uid)}`), {
+        const markRes = await fetch(dbUrl(`users/${encodeURIComponent(refUid)}/referredUsers/${encodeURIComponent(userWallet.uid)}`), {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(Date.now())
         });
-        await fetch(dbUrl(`users/${encodeURIComponent(refUid)}`), {
+        if (!markRes.ok) return;
+
+        const incRes = await fetch(dbUrl(`users/${encodeURIComponent(refUid)}`), {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            credits: (Number(refUser.credits) || 0) + APP_CONFIG.REFERRAL_BONUS,
-            refCount: (Number(refUser.refCount) || 0) + 1
+            credits: { '.sv': { increment: APP_CONFIG.REFERRAL_BONUS } },
+            refCount: { '.sv': { increment: 1 } }
           })
         });
+        if (!incRes.ok) return;
 
         userWallet.referredBy = refCode;
         saveWalletCache();
@@ -2157,12 +2569,13 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ referredBy: refCode })
         });
-        try { localStorage.setItem(LS_KEYS.refClaimed, '1'); } catch (e) {}
+        lsSet(LS_KEYS.refClaimed, '1');
         toast('🎁 Welcome! Aapke dost ko +3 free credits mile & aapko 2 free trial!');
       } catch (e) {}
     }
 
     async function deductOneCredit() {
+      await initWallet();
       userWallet.credits = Math.max(0, (Number(userWallet.credits) || 0) - 1);
       userWallet.used = (Number(userWallet.used) || 0) + 1;
       saveWalletCache();
@@ -2177,11 +2590,14 @@
     }
 
     function openWalletModal(tab = 'buy') {
+      initWallet().then(() => {
+        updateCreditUI();
+        syncWalletFromCloud(false, false);
+        renderMyOrders();
+      });
       updateCreditUI();
       setWalletTab(tab);
       $('walletModal').classList.remove('hidden');
-      syncWalletFromCloud(false, false);
-      renderMyOrders();
     }
 
     function setWalletTab(tab) {
@@ -2191,10 +2607,15 @@
     }
 
     async function submitPaymentOrder() {
-      const utr = $('inpUtr').value.trim().replace(/\s+/g, '');
+      await initWallet();
+      const utr = $('inpUtr').value.trim().replace(/\s+/g, '').toUpperCase();
       if (utr.length < 8) {
         toast('Valid 12-digit UTR / Transaction ID daalein!');
         $('inpUtr').focus();
+        return;
+      }
+      if (lastSubmittedOrder.utr && lastSubmittedOrder.utr === utr) {
+        toast('Yeh UTR pehle hi submit kar chuke ho! Ab dono WA par screenshot bhejo.');
         return;
       }
       const btn = $('btnSubmitOrder');
@@ -2217,12 +2638,15 @@
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         addMyOrderId(oid);
+        lastSubmittedOrder = { utr, oid };
+        waSentState = { wa1: false, wa2: false };
         $('inpUtr').value = '';
+        $('orderJustSubmitted').classList.remove('hidden');
         updateCreditUI();
         renderMyOrders();
-        toast('Request bhej diya! Verify hote hi +5 credits mil jayenge 🎉');
+        toast('Request saved! Ab dono WhatsApp par screenshot bhej dein 🎉');
       } catch (e) {
-        toast('Network error — dobara try karein ya WhatsApp par screenshot bhejein.');
+        toast('Network error — dobara try karein ya seedha dono WA par screenshot bhejein.');
       } finally {
         btn.disabled = false; btn.textContent = '✅ Request 5 Credits';
       }
@@ -2255,32 +2679,35 @@
     }
 
     async function applyRedeemCode() {
+      await initWallet();
       const code = $('inpRedeemCode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
       if (!code || code.length < 4) { toast('Sahi redeem code daalein!'); return; }
       const btn = $('btnApplyCode'); btn.disabled = true; btn.textContent = '...';
       try {
         const res = await fetch(dbUrl(`codes/${encodeURIComponent(code)}`));
-        if (!res.ok) throw new Error();
+        if (!res.ok) throw new Error('Read failed');
         const data = await res.json();
         if (!data) { toast('Invalid code — dobara check karein.'); return; }
-        if (data.used) { toast('Ye code pehle hi use ho chuka hai!'); return; }
+        if (data.used === true) { toast('Ye code pehle hi use ho chuka hai!'); return; }
 
+        await syncWalletFromCloud(true, false);
         const bonus = Number(data.credits) || APP_CONFIG.PACK_CREDITS;
-        await fetch(dbUrl(`codes/${encodeURIComponent(code)}`), {
+        const patchCode = await fetch(dbUrl(`codes/${encodeURIComponent(code)}`), {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ used: true, usedBy: userWallet.uid, usedAt: Date.now() })
         });
-        await syncWalletFromCloud(false, false);
-        userWallet.credits = (Number(userWallet.credits) || 0) + bonus;
-        saveWalletCache();
-        await fetch(dbUrl(`users/${encodeURIComponent(userWallet.uid)}`), {
+        if (!patchCode.ok) throw new Error('Code patch failed');
+
+        const patchUser = await fetch(dbUrl(`users/${encodeURIComponent(userWallet.uid)}`), {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ credits: userWallet.credits })
+          body: JSON.stringify({ credits: { '.sv': { increment: bonus } } })
         });
+        if (!patchUser.ok) throw new Error('User patch failed');
+
+        await syncWalletFromCloud(false, false);
         $('inpRedeemCode').value = '';
-        updateCreditUI();
         FxCanvas.burst(40, 0.42);
         toast(`🎉 Code Applied! +${bonus} Credits add ho gaye!`);
       } catch (e) {
@@ -2291,23 +2718,172 @@
     }
 
     /* ========================
-       ADMIN PANEL (Approve ₹10 Orders & Generate Redeem Codes)
+       ADMIN PANEL (Live Views + Orders + Codes + Manual)
        ======================== */
     let adminUnlocked = false;
+    let adminActiveTab = 'live';
+    let adminLiveTimer = null;
+    let adminStatsBusy = false;
+
+    function startAdminLivePoll() {
+      stopAdminLivePoll();
+      if (!adminUnlocked || adminActiveTab !== 'live' || $('adminModal').classList.contains('hidden')) return;
+      loadAdminLiveStats();
+      adminLiveTimer = setInterval(() => {
+        if (adminUnlocked && adminActiveTab === 'live' && !$('adminModal').classList.contains('hidden') && !document.hidden) {
+          loadAdminLiveStats();
+        }
+      }, 8000);
+    }
+
+    function stopAdminLivePoll() {
+      if (adminLiveTimer) {
+        clearInterval(adminLiveTimer);
+        adminLiveTimer = null;
+      }
+    }
+
     function openAdminModal() {
       $('adminModal').classList.remove('hidden');
       $('adminLockBox').classList.toggle('hidden', adminUnlocked);
       $('adminDash').classList.toggle('hidden', !adminUnlocked);
-      if (adminUnlocked) loadAdminOrders();
+      if (adminUnlocked) setAdminTab(adminActiveTab);
+    }
+
+    function closeAdminModal() {
+      stopAdminLivePoll();
+      $('adminModal').classList.add('hidden');
     }
 
     function setAdminTab(tab) {
+      adminActiveTab = tab;
       document.querySelectorAll('#adminModal .modal-tab').forEach(b => b.classList.toggle('active', b.dataset.atab === tab));
+      $('aPaneLive').classList.toggle('hidden', tab !== 'live');
       $('aPaneOrders').classList.toggle('hidden', tab !== 'orders');
       $('aPaneCodes').classList.toggle('hidden', tab !== 'codes');
       $('aPaneManual').classList.toggle('hidden', tab !== 'manual');
+      if (tab === 'live') startAdminLivePoll();
+      else stopAdminLivePoll();
       if (tab === 'orders') loadAdminOrders();
       if (tab === 'codes') loadAdminCodes();
+    }
+
+    async function safeJson(url) {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }
+
+    async function loadAdminLiveStats() {
+      if (!adminUnlocked || adminStatsBusy || !getDbBase()) return;
+      adminStatsBusy = true;
+      try {
+        const results = await Promise.allSettled([
+          safeJson(dbUrl('stats/summary')),
+          safeJson(dbUrl('stats/daily')),
+          safeJson(dbUrl('stats/presence')),
+          safeJson(dbUrl('stats/giftViews')),
+          safeJson(`${dbUrl('users')}?shallow=true`),
+          safeJson(`${dbUrl(APP_CONFIG.DB_PATH)}?shallow=true`),
+          safeJson(dbUrl('orders'))
+        ]);
+        const [summary, daily, presence, giftViews, usersShallow, giftsShallow, orders] = results;
+        const okCount = results.filter(r => r.status === 'fulfilled').length;
+        if (okCount === 0) {
+          $('stLastSync').textContent = '⚠️ Network/Rules error';
+          return;
+        }
+
+        const sumVal = summary.status === 'fulfilled' ? (summary.value || {}) : {};
+        const dayVal = daily.status === 'fulfilled' ? (daily.value || {}) : {};
+        const presVal = presence.status === 'fulfilled' ? (presence.value || {}) : {};
+        const gvVal = giftViews.status === 'fulfilled' ? (giftViews.value || {}) : {};
+        const uCount = usersShallow.status === 'fulfilled' && usersShallow.value ? Object.keys(usersShallow.value).length : 0;
+        const gCount = giftsShallow.status === 'fulfilled' && giftsShallow.value ? Object.keys(giftsShallow.value).length : 0;
+        const ordArr = orders.status === 'fulfilled' && orders.value ? Object.values(orders.value) : [];
+        const pendingCount = ordArr.filter(o => o && o.status === 'pending').length;
+
+        const now = Date.now();
+        const activeSessions = [];
+        Object.entries(presVal).forEach(([sid, info]) => {
+          if (!info || !info.ts) return;
+          const age = now - Number(info.ts);
+          if (age < 75000) {
+            activeSessions.push({ sid, ...info, age: Math.max(0, age) });
+          } else if (age > 600000) {
+            fetch(dbUrl(`stats/presence/${encodeURIComponent(sid)}`), { method: 'DELETE' }).catch(() => {});
+          }
+        });
+        activeSessions.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+        const onlineCreator = activeSessions.filter(x => x.page !== 'surprise').length;
+        const onlineSurprise = activeSessions.filter(x => x.page === 'surprise').length;
+        const todayKey = getIstDateKey(0);
+        const todayViews = Number(dayVal[todayKey]?.views) || 0;
+
+        $('stOnline').textContent = String(activeSessions.length);
+        $('stOnlineSplit').textContent = `Creator: ${onlineCreator} • Surprise: ${onlineSurprise}`;
+        $('stTotalViews').textContent = String(Number(sumVal.totalViews) || 0);
+        $('stTodayViews').textContent = String(todayViews);
+        $('stSurpriseViews').textContent = String(Number(sumVal.surpriseViews) || 0);
+        $('stTotalGifts').textContent = String(gCount);
+        $('stTotalUsers').textContent = String(uCount);
+        $('stPendingOrders').textContent = String(pendingCount);
+        $('stLastSync').textContent = `Updated ${new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+
+        const days = [];
+        for (let i = -6; i <= 0; i++) {
+          const k = getIstDateKey(i);
+          days.push({ key: k, lbl: i === 0 ? 'Today' : k.slice(8), val: Number(dayVal[k]?.views) || 0 });
+        }
+        const maxVal = Math.max(1, ...days.map(d => d.val));
+        $('stMiniChart').innerHTML = days.map(d => {
+          const px = Math.max(6, Math.round((d.val / maxVal) * 38));
+          return `<div class="bar-col">
+            <span class="bar-val">${d.val}</span>
+            <div class="bar-fill" style="height:${d.val === 0 ? 4 : px}px; opacity:${d.val === 0 ? 0.28 : 1};"></div>
+            <span class="bar-lbl">${escapeHtml(d.lbl)}</span>
+          </div>`;
+        }).join('');
+
+        const actEl = $('stActiveList');
+        if (!activeSessions.length) {
+          actEl.innerHTML = '<div class="hint">Abhi koi active visitor nahi hai.</div>';
+        } else {
+          actEl.innerHTML = activeSessions.slice(0, 12).map(s => {
+            const label = s.page === 'surprise'
+              ? `💌 Surprise (${s.giftId || 'gift'})`
+              : '✨ Creator Studio';
+            const isSelf = s.sid === LiveTracker.sessionId ? ' (You)' : '';
+            return `<div class="stat-row">
+              <div class="stat-row-title">${escapeHtml(label + isSelf)}</div>
+              <span class="status-pill status-approved">${escapeHtml(fmtAgo(s.ts))}</span>
+            </div>`;
+          }).join('');
+        }
+
+        const topEl = $('stTopGifts');
+        const topArr = Object.entries(gvVal)
+          .map(([id, v]) => ({ id, views: Number(v?.views) || 0, label: v?.label || id, lastAt: v?.lastAt || 0 }))
+          .sort((a, b) => b.views - a.views)
+          .slice(0, 10);
+
+        if (!topArr.length) {
+          topEl.innerHTML = '<div class="hint">Abhi tak koi surprise link open nahi hua hai.</div>';
+        } else {
+          topEl.innerHTML = topArr.map(g => `<div class="stat-row">
+            <div style="min-width:0; flex:1;">
+              <div class="stat-row-title">${escapeHtml(g.label)}</div>
+              <div class="stat-row-sub">${escapeHtml(g.id)} • ${escapeHtml(fmtAgo(g.lastAt))}</div>
+            </div>
+            <strong style="color:var(--accent); flex-shrink:0;">${g.views} views</strong>
+          </div>`).join('');
+        }
+      } catch (e) {
+        $('stLastSync').textContent = 'Sync error';
+      } finally {
+        adminStatsBusy = false;
+      }
     }
 
     async function loadAdminOrders() {
@@ -2315,12 +2891,16 @@
       box.innerHTML = '<div class="hint">Loading...</div>';
       try {
         const res = await fetch(dbUrl('orders'));
-        const data = (res.ok ? await res.json() : null) || {};
-        const arr = Object.values(data).sort((a, b) => {
-          if (a.status === 'pending' && b.status !== 'pending') return -1;
-          if (b.status === 'pending' && a.status !== 'pending') return 1;
-          return (b.createdAt || 0) - (a.createdAt || 0);
-        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = (await res.json()) || {};
+        const arr = Object.entries(data)
+          .filter(([, o]) => o && typeof o === 'object')
+          .map(([key, o]) => ({ ...o, id: o.id || key }))
+          .sort((a, b) => {
+            if (a.status === 'pending' && b.status !== 'pending') return -1;
+            if (b.status === 'pending' && a.status !== 'pending') return 1;
+            return (b.createdAt || 0) - (a.createdAt || 0);
+          });
         const pendingCount = arr.filter(x => x.status === 'pending').length;
         $('adminOrderSummary').textContent = `Pending: ${pendingCount} • Total: ${arr.length}`;
         if (!arr.length) { box.innerHTML = '<div class="hint">Abhi koi payment request nahi hai.</div>'; return; }
@@ -2342,43 +2922,62 @@
           box.appendChild(div);
         });
         box.querySelectorAll('[data-act]').forEach(btn => {
-          btn.onclick = () => handleAdminOrder(btn.dataset.oid, btn.dataset.act, data[btn.dataset.oid]);
+          btn.onclick = () => {
+            const parent = btn.closest('.order-item');
+            handleAdminOrder(btn.dataset.oid, btn.dataset.act, parent);
+          };
         });
       } catch (e) {
         box.innerHTML = '<div class="notice-warn">Orders load karne mein error aaya.</div>';
       }
     }
 
-    async function handleAdminOrder(oid, action, order) {
-      if (!order) return;
+    async function handleAdminOrder(oid, action, rowEl) {
+      if (!oid) return;
+      const btns = rowEl ? Array.from(rowEl.querySelectorAll('button[data-act]')) : [];
+      btns.forEach(b => { b.disabled = true; });
       try {
+        // Re-check latest status to prevent double-credit
+        const curRes = await fetch(dbUrl(`orders/${encodeURIComponent(oid)}`));
+        if (!curRes.ok) throw new Error('Order fetch failed');
+        const freshOrder = await curRes.json();
+        if (!freshOrder || freshOrder.status !== 'pending') {
+          toast('Yeh order pehle hi update ho chuka hai.');
+          loadAdminOrders();
+          return;
+        }
+
         if (action === 'approve') {
-          const uRes = await fetch(dbUrl(`users/${encodeURIComponent(order.userId)}`));
-          const uData = (uRes.ok ? await uRes.json() : null) || { credits: 0, used: 0, refCount: 0 };
-          const nextCredits = (Number(uData.credits) || 0) + (Number(order.credits) || APP_CONFIG.PACK_CREDITS);
-          await fetch(dbUrl(`users/${encodeURIComponent(order.userId)}`), {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ credits: nextCredits })
-          });
-          await fetch(dbUrl(`orders/${encodeURIComponent(oid)}`), {
+          const addCredits = Number(freshOrder.credits) || APP_CONFIG.PACK_CREDITS;
+          const ordPatch = await fetch(dbUrl(`orders/${encodeURIComponent(oid)}`), {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ status: 'approved', approvedAt: Date.now() })
           });
-          if (order.userId === userWallet.uid) await syncWalletFromCloud(false, false);
-          toast(`Approved! +${order.credits} credits added to ${order.userId}`);
+          if (!ordPatch.ok) throw new Error('Order patch failed');
+
+          const uPatch = await fetch(dbUrl(`users/${encodeURIComponent(freshOrder.userId)}`), {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ credits: { '.sv': { increment: addCredits } } })
+          });
+          if (!uPatch.ok) throw new Error('User patch failed');
+
+          if (freshOrder.userId === userWallet.uid) await syncWalletFromCloud(false, false);
+          toast(`Approved! +${addCredits} credits added to ${freshOrder.userId}`);
         } else {
-          await fetch(dbUrl(`orders/${encodeURIComponent(oid)}`), {
+          const rejPatch = await fetch(dbUrl(`orders/${encodeURIComponent(oid)}`), {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ status: 'rejected' })
           });
+          if (!rejPatch.ok) throw new Error('Reject patch failed');
           toast('Order rejected.');
         }
         loadAdminOrders();
       } catch (e) {
-        toast('Error updating order.');
+        btns.forEach(b => { b.disabled = false; });
+        toast('Error updating order — internet check karein.');
       }
     }
 
@@ -2387,7 +2986,8 @@
       box.innerHTML = '<div class="hint">Loading...</div>';
       try {
         const res = await fetch(dbUrl('codes'));
-        const data = (res.ok ? await res.json() : null) || {};
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = (await res.json()) || {};
         const arr = Object.entries(data).map(([k, v]) => ({ code: k, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         if (!arr.length) { box.innerHTML = '<div class="hint">Abhi koi redeem code nahi banaya hai.</div>'; return; }
         box.innerHTML = '';
@@ -2404,42 +3004,52 @@
             </div>` : `<div style="font-size:10.5px; color:var(--muted);">Used by: ${escapeHtml(c.usedBy || '-')}</div>`}`;
           box.appendChild(div);
         });
-        box.querySelectorAll('[data-ccopy]').forEach(b => b.onclick = () => copyText(b.dataset.ccopy));
+        box.querySelectorAll('[data-ccopy]').forEach(b => b.onclick = () => copyText(b.dataset.ccopy, `Code copied: ${b.dataset.ccopy}`));
       } catch (e) {
         box.innerHTML = '<div class="notice-warn">Codes load karne mein error.</div>';
       }
     }
 
     async function generateRedeemCode() {
+      const btn = $('btnGenCode');
+      btn.disabled = true;
       const code = genCode('DILSE-', 4);
       try {
-        await fetch(dbUrl(`codes/${encodeURIComponent(code)}`), {
+        const res = await fetch(dbUrl(`codes/${encodeURIComponent(code)}`), {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ credits: APP_CONFIG.PACK_CREDITS, used: false, createdAt: Date.now() })
         });
-        copyText(code);
-        toast(`Code Ready & Copied: ${code}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        copyText(code, `Code Ready & Copied: ${code}`);
         loadAdminCodes();
-      } catch (e) { toast('Code save nahi ho paaya.'); }
+      } catch (e) {
+        toast('Code save nahi ho paaya.');
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     async function manualAddCredits() {
       const uid = $('inpManUid').value.trim();
       const add = Math.max(1, Number($('inpManCredits').value) || 5);
       if (!uid) { toast('User ID daalein!'); return; }
+      const btn = $('btnManAdd'); btn.disabled = true;
       try {
-        const res = await fetch(dbUrl(`users/${encodeURIComponent(uid)}`));
-        const u = (res.ok ? await res.json() : null) || { credits: 0, used: 0, refCount: 0 };
-        await fetch(dbUrl(`users/${encodeURIComponent(uid)}`), {
+        const res = await fetch(dbUrl(`users/${encodeURIComponent(uid)}`), {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ credits: (Number(u.credits) || 0) + add })
+          body: JSON.stringify({ credits: { '.sv': { increment: add } } })
         });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         if (uid === userWallet.uid) await syncWalletFromCloud(false, false);
         $('inpManUid').value = '';
         toast(`+${add} credits added to ${uid}!`);
-      } catch (e) { toast('Error adding credits.'); }
+      } catch (e) {
+        toast('Error adding credits.');
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     /* ========================
@@ -2522,11 +3132,11 @@
     ];
 
     /* ========================
-       AUDIO ENGINE
+       AUDIO ENGINE (Pause/Resume & Race-Safe)
        ======================== */
     const AudioEngine = {
-      ctx: null, synthTimer: null, progTimer: null, el: null,
-      playing: false, muted: false, step: 0, onTick: null,
+      ctx: null, synthTimer: null, progTimer: null, fadeTimer: null, el: null,
+      playing: false, paused: false, muted: false, step: 0, activeCfg: null, onTick: null,
 
       ensureCtx() {
         if (!this.ctx) {
@@ -2554,44 +3164,118 @@
         try { this.ensureCtx(); this.tone(freq, 0.35, 'sine', 0.08); } catch (e) {}
       },
 
-      play(cfg, onAutoplayBlocked) {
+      clearTimers() {
+        if (this.synthTimer) { clearInterval(this.synthTimer); this.synthTimer = null; }
+        if (this.progTimer) { clearInterval(this.progTimer); this.progTimer = null; }
+        if (this.fadeTimer) { clearInterval(this.fadeTimer); this.fadeTimer = null; }
+      },
+
+      clearEl() {
+        if (this.el) {
+          try { this.el.pause(); this.el.src = ''; } catch (e) {}
+          this.el = null;
+        }
+      },
+
+      play(cfg, onAutoplayBlocked, onFallback) {
         this.stop();
+        this.activeCfg = cfg;
         this.playing = true;
+        this.paused = false;
+
         const src = cfg.audioSource === 'upload' ? (cfg.audioData || '') : (cfg.audioSource === 'url' ? (cfg.audioUrl || '') : '');
         const startSec = Math.max(0, Number(cfg.startSec) || 0);
 
         if ((cfg.audioSource === 'upload' || (cfg.audioSource === 'url' && isSafeHttpUrl(src))) && src) {
           try {
             const a = new Audio(src);
-            a.loop = true; a.muted = this.muted; a.volume = 0.05;
+            a.loop = true;
+            a.muted = this.muted;
+            a.volume = 0.05;
             a.addEventListener('loadedmetadata', () => {
-              if (startSec > 0 && a.duration && startSec < a.duration) a.currentTime = startSec;
+              if (this.el !== a) return;
+              if (startSec > 0 && Number.isFinite(a.duration) && startSec < a.duration) {
+                try { a.currentTime = startSec; } catch (e) {}
+              }
             });
             a.addEventListener('error', () => {
-              if (this.playing) this.startSynth(cfg.builtinTune || 'piano');
+              if (this.el !== a || !this.playing) return;
+              this.clearTimers();
+              this.clearEl();
+              if (typeof onFallback === 'function') onFallback();
+              this.startSynth(cfg.builtinTune || 'piano');
             });
             this.el = a;
             a.play().then(() => {
+              if (this.el !== a || !this.playing) return;
               let v = 0.05;
-              const fi = setInterval(() => {
-                if (!this.el || v >= 0.85) { clearInterval(fi); return; }
-                v += 0.08; this.el.volume = Math.min(0.85, v);
+              this.fadeTimer = setInterval(() => {
+                if (this.el !== a || !this.playing || v >= 0.85) {
+                  clearInterval(this.fadeTimer);
+                  this.fadeTimer = null;
+                  return;
+                }
+                v += 0.08;
+                a.volume = Math.min(0.85, v);
               }, 75);
               this.startProg();
               if (this.onTick) this.onTick();
             }).catch(() => {
+              if (this.el !== a || !this.playing) return;
+              this.clearTimers();
+              this.clearEl();
               if (typeof onAutoplayBlocked === 'function') onAutoplayBlocked();
               this.startSynth(cfg.builtinTune || 'piano');
             });
             return;
-          } catch (e) {}
+          } catch (e) {
+            this.clearEl();
+          }
         }
         this.startSynth(cfg.builtinTune || 'piano');
       },
 
-      startSynth(id) {
+      pause() {
+        if (!this.playing) return;
+        this.playing = false;
+        this.paused = true;
+        this.clearTimers();
+        if (this.el) {
+          try { this.el.pause(); } catch (e) {}
+        }
+        if (this.onTick) this.onTick();
+      },
+
+      resume(fallbackCfg) {
+        if (this.el && this.paused) {
+          this.playing = true;
+          this.paused = false;
+          this.el.muted = this.muted;
+          this.el.play().then(() => {
+            this.startProg();
+            if (this.onTick) this.onTick();
+          }).catch(() => {
+            this.play(fallbackCfg || this.activeCfg);
+          });
+          if (this.onTick) this.onTick();
+          return;
+        }
+        const cfg = fallbackCfg || this.activeCfg;
+        if (cfg) {
+          if (this.paused && cfg.audioSource === 'builtin') {
+            this.playing = true;
+            this.paused = false;
+            this.startSynth(cfg.builtinTune || 'piano', true);
+          } else {
+            this.play(cfg);
+          }
+        }
+      },
+
+      startSynth(id, keepStep = false) {
+        this.clearTimers();
         this.ensureCtx();
-        this.step = 0;
+        if (!keepStep) this.step = 0;
         const seqs = {
           piano: { ms: 620, type: 'triangle', dur: 1.35, vol: 0.065, notes: [261.63, 329.63, 392.0, 493.88, 220.0, 261.63, 329.63, 392.0, 174.61, 220.0, 261.63, 349.23, 196.0, 246.94, 293.66, 392.0] },
           musicbox: { ms: 460, type: 'sine', dur: 0.95, vol: 0.055, notes: [523.25, 659.25, 783.99, 659.25, 587.33, 739.99, 880.0, 739.99, 523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 587.33] },
@@ -2624,9 +3308,9 @@
 
       stop() {
         this.playing = false;
-        if (this.synthTimer) { clearInterval(this.synthTimer); this.synthTimer = null; }
-        if (this.progTimer) { clearInterval(this.progTimer); this.progTimer = null; }
-        if (this.el) { try { this.el.pause(); this.el.src = ''; } catch (e) {} this.el = null; }
+        this.paused = false;
+        this.clearTimers();
+        this.clearEl();
         if (this.onTick) this.onTick();
       }
     };
@@ -2742,12 +3426,20 @@
       clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 3000);
     };
 
-    function copyText(str) {
-      const ta = document.createElement('textarea');
-      ta.value = str; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); toast('Copied! Ab WhatsApp par send karo ♥'); } catch (e) { toast('Please select & copy link.'); }
-      document.body.removeChild(ta);
+    function copyText(str, msg = 'Copied!') {
+      const done = () => toast(msg);
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = str; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { toast('Please select & copy manually.'); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(str).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
     }
 
     function defaultState() {
@@ -2761,8 +3453,8 @@
     }
 
     let state = defaultState();
-    let activeGift = null, isPreview = false, taps = 0, enteredPin = '', hugCount = 0;
-    let typeTimer = null, shareUrl = '', isGenerating = false;
+    let activeGift = null, isPreview = false, taps = 0, enteredPin = '', pinLocked = false, hugCount = 0;
+    let typeTimer = null, revealTimer = null, shareUrl = '', isGenerating = false;
     let logoTapCount = 0, logoTapTimer = null;
 
     /* ========================
@@ -2882,6 +3574,13 @@
       $('inpMsg').value = state.message;
       $('charCount').textContent = `${state.message.length} chars`;
       $('inpAudioUrl').value = state.audioUrl;
+      $('urlFeedback').innerHTML = '';
+      $('inpPhoto').value = '';
+      if (!state.audioData) {
+        $('inpAudioFile').value = '';
+        $('btnRemoveAudio').classList.add('hidden');
+        $('uploadFeedback').textContent = 'Tip: Trim your song to a 30–60 sec chorus so it stays under 1.8 MB.';
+      }
       $('inpSongLabel').value = state.songLabel;
       $('testTitle').textContent = state.songLabel;
       $('inpStartSec').value = state.startSec;
@@ -2907,7 +3606,7 @@
       state.songLabel = $('inpSongLabel').value.trim() || 'Piano Romance';
       state.startSec = Number($('inpStartSec').value) || 0;
       state.lockType = $('inpLockType').value;
-      state.lockPin = $('inpPin').value.trim().slice(0, 4);
+      state.lockPin = $('inpPin').value.replace(/\D/g, '').slice(0, 4);
       state.lockPinHint = $('inpPinHint').value.trim();
       state.lockQ = $('inpQ').value.trim();
       state.lockA = $('inpA').value.trim();
@@ -2934,7 +3633,11 @@
             const c = document.createElement('canvas');
             c.width = Math.round(img.width * scale);
             c.height = Math.round(img.height * scale);
-            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            const ctx = c.getContext('2d');
+            // White background so transparent PNGs never turn black in JPEG
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0, c.width, c.height);
             resolve(c.toDataURL('image/jpeg', 0.68));
           };
           img.onerror = reject;
@@ -2947,8 +3650,8 @@
 
     async function generateSurpriseLink() {
       if (isGenerating) return;
+      await initWallet();
 
-      // Credit Gate: check balance first!
       if ((Number(userWallet.credits) || 0) <= 0) {
         toast('Free trials khatam! ₹10 mein 5 credits ya Refer se +3 free lein.');
         openWalletModal('buy');
@@ -2959,6 +3662,25 @@
       if (!state.partner || !state.sender) {
         toast('Partner aur apna naam zaroor daalo!');
         goStep(1); return;
+      }
+      if (state.audioSource === 'url' && state.audioUrl) {
+        const check = normalizeAudioUrl(state.audioUrl);
+        if (check.status === 'blocked_platform') {
+          toast('YouTube / Spotify link direct play nahi hota — MP3 link ya upload choose karein!');
+          goStep(3); return;
+        }
+        if (check.status === 'invalid') {
+          toast('Valid https:// audio link daalein ya Built-in tune chunein!');
+          goStep(3); return;
+        }
+      }
+      if (state.lockType === 'pin' && state.lockPin.length !== 4) {
+        toast('4-digit PIN poora daalein (ya Lock ko None rakhein)!');
+        goStep(3); return;
+      }
+      if (state.lockType === 'question' && (!state.lockQ || !state.lockA)) {
+        toast('Secret Question aur Answer dono daalein!');
+        goStep(3); return;
       }
       if (AudioEngine.playing) AudioEngine.stop();
 
@@ -2975,7 +3697,7 @@
         createdAt: Date.now()
       };
       const isLocalFile = location.protocol === 'file:' || location.href.startsWith('about:');
-      shareUrl = `${location.origin}${location.pathname}?id=${encodeURIComponent(id)}`;
+      shareUrl = `${getBaseAppUrl()}?id=${encodeURIComponent(id)}`;
 
       let badgeText = 'Live Cloud Link Ready (Firebase)';
       let badgeLive = true;
@@ -2993,7 +3715,7 @@
           badgeLive = false;
           badgeText = 'Rules Blocked (Local Demo)';
           noticeText = '⚠️ Firebase Rules error (401/403). Please publish {"rules":{".read":true,".write":true}} in your Realtime Database Rules tab. Credit nahi kaata gaya.';
-          localStorage.setItem(`dilse_${id}`, JSON.stringify(payload));
+          lsSet(`dilse_${id}`, JSON.stringify(payload));
         } else if (!res.ok) {
           throw new Error('HTTP ' + res.status);
         } else {
@@ -3008,7 +3730,7 @@
         badgeLive = false;
         badgeText = 'Offline demo only — not live on other phones';
         noticeText = '⚠️ Network error while saving to Firebase. Credit nahi kaata gaya — internet aane par dobara generate karein.';
-        try { localStorage.setItem(`dilse_${id}`, JSON.stringify(payload)); } catch (e) {}
+        lsSet(`dilse_${id}`, JSON.stringify(payload));
       } finally {
         isGenerating = false;
         barBtn.disabled = false; sumBtn.disabled = false;
@@ -3044,12 +3766,43 @@
       $('walletModal').onclick = e => { if (e.target === $('walletModal')) $('walletModal').classList.add('hidden'); };
       document.querySelectorAll('#walletModal .modal-tab').forEach(b => b.onclick = () => setWalletTab(b.dataset.wtab));
       $('btnRefreshBal').onclick = () => { syncWalletFromCloud(false, true); renderMyOrders(); };
-      $('btnCopyUid').onclick = () => copyText(userWallet.uid);
-      $('btnCopyUpi').onclick = () => copyText(APP_CONFIG.UPI_ID);
-      $('inpUtr').oninput = () => updateCreditUI();
+      $('btnCopyUid').onclick = () => copyText(userWallet.uid, `User ID copied: ${userWallet.uid}`);
+      $('btnCopyUpi').onclick = () => copyText(APP_CONFIG.UPI_ID, `UPI ID copied: ${APP_CONFIG.UPI_ID}`);
+      $('inpUtr').oninput = () => {
+        if ($('inpUtr').value.trim()) waSentState = { wa1: false, wa2: false };
+        updateCreditUI();
+      };
       $('btnSubmitOrder').onclick = submitPaymentOrder;
       $('btnApplyCode').onclick = applyRedeemCode;
-      $('btnCopyRef').onclick = () => copyText(getReferralLink());
+      $('btnCopyRef').onclick = () => copyText(getReferralLink(), 'Referral link copied! Ab doston ko bhejo ♥');
+
+      // Dual WhatsApp Send Flow (9957319686 & 6901437800)
+      $('btnPayBoth').onclick = () => {
+        const info = getPaymentWaUrls();
+        if (!waSentState.wa1) {
+          waSentState.wa1 = true;
+          updateWaBothUi();
+          window.open(info.url1, '_blank', 'noopener');
+          toast(`WA 1 (${info.d1}) open hua! Wapas aake WA 2 (${info.d2}) par bhej dein.`);
+        } else if (!waSentState.wa2) {
+          waSentState.wa2 = true;
+          updateWaBothUi();
+          window.open(info.url2, '_blank', 'noopener');
+          toast(`WA 2 (${info.d2}) open hua! Dono ko message ready ✅`);
+        } else {
+          waSentState = { wa1: true, wa2: false };
+          updateWaBothUi();
+          window.open(info.url1, '_blank', 'noopener');
+        }
+      };
+      $('btnPayWa').onclick = () => {
+        waSentState.wa1 = true;
+        updateWaBothUi();
+      };
+      $('btnPayWa2').onclick = () => {
+        waSentState.wa2 = true;
+        updateWaBothUi();
+      };
 
       // Hidden Admin Trigger (Tap DilSe logo 5 times quickly)
       $('brandTap').onclick = () => {
@@ -3061,23 +3814,31 @@
           openAdminModal();
         }
       };
-      $('btnAdminClose').onclick = () => $('adminModal').classList.add('hidden');
-      $('adminModal').onclick = e => { if (e.target === $('adminModal')) $('adminModal').classList.add('hidden'); };
-      $('btnAdminLogin').onclick = () => {
+      $('btnAdminClose').onclick = closeAdminModal;
+      $('adminModal').onclick = e => { if (e.target === $('adminModal')) closeAdminModal(); };
+      const tryAdminLogin = () => {
         if ($('inpAdminPin').value.trim() === String(APP_CONFIG.ADMIN_PIN)) {
           adminUnlocked = true;
           $('inpAdminPin').value = '';
           $('adminLockBox').classList.add('hidden');
           $('adminDash').classList.remove('hidden');
-          loadAdminOrders();
+          setAdminTab('live');
         } else {
           toast('Wrong Admin PIN!');
         }
       };
+      $('btnAdminLogin').onclick = tryAdminLogin;
+      $('inpAdminPin').onkeydown = e => { if (e.key === 'Enter') tryAdminLogin(); };
       document.querySelectorAll('#adminModal .modal-tab').forEach(b => b.onclick = () => setAdminTab(b.dataset.atab));
+      $('btnAdminLiveRefresh').onclick = loadAdminLiveStats;
       $('btnAdminReload').onclick = loadAdminOrders;
       $('btnGenCode').onclick = generateRedeemCode;
       $('btnManAdd').onclick = manualAddCredits;
+
+      $('inpPin').oninput = e => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+        state.lockPin = e.target.value;
+      };
 
       $('inpPhoto').onchange = async e => {
         const f = e.target.files?.[0]; if (!f) return;
@@ -3116,6 +3877,7 @@
           $('btnRemoveAudio').classList.remove('hidden');
           toast('Audio ready!');
         };
+        reader.onerror = () => toast('Audio read karne mein error aaya.');
         reader.readAsDataURL(f);
       };
 
@@ -3123,6 +3885,7 @@
         state.audioData = ''; $('inpAudioFile').value = '';
         $('btnRemoveAudio').classList.add('hidden');
         $('uploadFeedback').textContent = 'Tip: Trim your song to a 30–60 sec chorus so it stays under 1.8 MB.';
+        if (AudioEngine.playing) AudioEngine.stop();
       };
 
       $('inpSongLabel').oninput = e => { state.songLabel = e.target.value; $('testTitle').textContent = e.target.value || 'Piano Romance'; };
@@ -3130,7 +3893,11 @@
       $('btnTestAudio').onclick = () => {
         readForm();
         if (AudioEngine.playing) AudioEngine.stop();
-        else AudioEngine.play(state, () => toast('Link blocked autoplay — playing built-in melody.'));
+        else AudioEngine.play(
+          state,
+          () => toast('Link blocked autoplay — playing built-in melody.'),
+          () => toast('Audio link load nahi hua — playing built-in melody.')
+        );
       };
 
       $('inpLockType').onchange = e => {
@@ -3147,9 +3914,16 @@
       $('btnSummaryPreview').onclick = preview;
       $('btnBarGen').onclick = generateSurpriseLink;
       $('btnSummaryGen').onclick = generateSurpriseLink;
-      $('btnReset').onclick = () => { state = defaultState(); document.body.setAttribute('data-theme', 'newyear'); initCreator(); goStep(1); toast('Fresh surprise ready!'); };
+      $('btnReset').onclick = () => {
+        AudioEngine.stop(); FxCanvas.stop();
+        state = defaultState();
+        document.body.setAttribute('data-theme', 'newyear');
+        initCreator();
+        goStep(1);
+        toast('Fresh surprise ready!');
+      };
 
-      $('btnCopy').onclick = () => copyText(shareUrl);
+      $('btnCopy').onclick = () => copyText(shareUrl, 'Surprise link copied! Ab WhatsApp par bhejo ♥');
       $('btnOpenGift').onclick = () => { $('shareModal').classList.add('hidden'); openSurprise({ ...state, partner: state.partner || 'My Love', sender: state.sender || 'Yours' }, true); };
       $('btnModalClose').onclick = () => $('shareModal').classList.add('hidden');
       $('btnModalNew').onclick = () => { $('shareModal').classList.add('hidden'); $('btnReset').click(); };
@@ -3165,12 +3939,14 @@
     }
 
     function openSurprise(gift, preview = false) {
-      activeGift = gift; isPreview = preview; taps = 0; enteredPin = ''; hugCount = 0;
+      activeGift = gift; isPreview = preview; taps = 0; enteredPin = ''; pinLocked = false; hugCount = 0;
       if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+      if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
       FxCanvas.stop(); AudioEngine.stop();
 
       const t = getTheme(gift.theme);
       document.body.setAttribute('data-theme', t.id);
+      document.body.classList.toggle('preview-mode', preview);
       $('creatorView').classList.add('hidden');
       $('surpriseView').classList.remove('hidden');
       $('btnBackEdit').classList.toggle('hidden', !preview);
@@ -3188,13 +3964,14 @@
       $('lockPrompt').textContent = 'Enter the 4-digit secret PIN';
       $('lockHint').classList.toggle('hidden', !gift.lockPinHint);
       $('lockHint').textContent = gift.lockPinHint ? `Hint: ${gift.lockPinHint}` : '';
-      enteredPin = '';
+      enteredPin = ''; pinLocked = false;
       const dots = () => document.querySelectorAll('#pinDots .pin-dot').forEach((d, i) => d.classList.toggle('filled', i < enteredPin.length));
       dots();
       const pad = $('pinPad'); pad.innerHTML = '';
       ['1','2','3','4','5','6','7','8','9','C','0','⌫'].forEach(k => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'key-btn'; b.textContent = k;
         b.onclick = () => {
+          if (pinLocked) return;
           try { navigator.vibrate?.(18); } catch (e) {}
           AudioEngine.chime(k === 'C' ? 320 : 540);
           if (k === 'C') enteredPin = '';
@@ -3202,8 +3979,15 @@
           else if (enteredPin.length < 4) enteredPin += k;
           dots();
           if (enteredPin.length === 4) {
-            if (enteredPin === gift.lockPin) { AudioEngine.chime(880); toast('Unlocked! ♥'); setTimeout(() => { setupEnvelope(gift); showStage('stageEnvelope'); }, 280); }
-            else { $('lockCard').classList.remove('shake'); void $('lockCard').offsetWidth; $('lockCard').classList.add('shake'); toast('Wrong PIN, try again!'); setTimeout(() => { enteredPin = ''; dots(); }, 380); }
+            pinLocked = true;
+            if (enteredPin === gift.lockPin) {
+              AudioEngine.chime(880); toast('Unlocked! ♥');
+              setTimeout(() => { pinLocked = false; setupEnvelope(gift); showStage('stageEnvelope'); }, 280);
+            } else {
+              $('lockCard').classList.remove('shake'); void $('lockCard').offsetWidth; $('lockCard').classList.add('shake');
+              toast('Wrong PIN, try again!');
+              setTimeout(() => { enteredPin = ''; pinLocked = false; dots(); }, 380);
+            }
           }
         };
         pad.appendChild(b);
@@ -3215,16 +3999,19 @@
       $('lockPrompt').textContent = gift.lockQ;
       $('lockHint').classList.add('hidden');
       $('inpUnlockA').value = '';
-      $('btnUnlockQ').onclick = () => {
+      const checkAnswer = () => {
         if ($('inpUnlockA').value.trim().toLowerCase() === (gift.lockA || '').trim().toLowerCase()) {
           AudioEngine.chime(880); toast('Unlocked! ♥'); setupEnvelope(gift); showStage('stageEnvelope');
         } else {
           $('lockCard').classList.remove('shake'); void $('lockCard').offsetWidth; $('lockCard').classList.add('shake'); toast('Wrong answer, try again!');
         }
       };
+      $('btnUnlockQ').onclick = checkAnswer;
+      $('inpUnlockA').onkeydown = e => { if (e.key === 'Enter') checkAnswer(); };
     }
 
     function setupEnvelope(gift) {
+      if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
       const t = getTheme(gift.theme); taps = 0;
       const env = $('envEl'); env.classList.remove('tap-1', 'tap-2', 'tap-3');
       ['pip1','pip2','pip3'].forEach(id => $(id).classList.remove('on'));
@@ -3235,6 +4022,7 @@
       $('envPrompt').textContent = 'Tap karke kholo 💌';
 
       $('envTrigger').onclick = () => {
+        if (taps >= 3) return;
         taps++;
         try { navigator.vibrate?.(taps === 2 ? [30, 20, 30] : 35); } catch (e) {}
         if (taps === 1) {
@@ -3247,7 +4035,7 @@
           AudioEngine.chime(880); env.classList.add('tap-3'); $('pip3').classList.add('on');
           AudioEngine.play(gift, () => $('autoplayPrompt').classList.remove('hidden'));
           FxCanvas.start(gift.fxStyle || 'full', t.colors);
-          setTimeout(() => showReveal(gift), 700);
+          revealTimer = setTimeout(() => { revealTimer = null; showReveal(gift); }, 700);
         }
       };
     }
@@ -3261,16 +4049,27 @@
       $('revSalutation').textContent = `Dearest ${gift.partner},`;
       $('revSig').textContent = `${gift.sender} ♥`;
 
-      const full = gift.message || t.templates.romantic, body = $('revBody');
+      const full = gift.message || t.templates.romantic;
+      const glyphs = splitGraphemes(full);
+      const body = $('revBody');
       let idx = 0;
-      const finish = () => { if (typeTimer) { clearInterval(typeTimer); typeTimer = null; } body.textContent = full; $('btnSkipType').classList.add('hidden'); };
+      const finish = () => {
+        if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+        body.textContent = full;
+        $('btnSkipType').classList.add('hidden');
+      };
       $('btnSkipType').classList.remove('hidden'); $('btnSkipType').onclick = finish;
       body.innerHTML = `<span class="cursor"></span>`;
       typeTimer = setInterval(() => {
         idx += 2;
-        if (idx >= full.length) finish();
-        else { body.textContent = full.slice(0, idx); const cur = document.createElement('span'); cur.className = 'cursor'; body.appendChild(cur); }
-      }, 26);
+        if (idx >= glyphs.length) finish();
+        else {
+          body.textContent = glyphs.slice(0, idx).join('');
+          const cur = document.createElement('span');
+          cur.className = 'cursor';
+          body.appendChild(cur);
+        }
+      }, 28);
 
       // Polaroids
       const photos = Array.isArray(gift.photos) ? gift.photos : [];
@@ -3287,7 +4086,8 @@
           const dot = document.createElement('span'); dot.className = 'p-dot' + (i === 0 ? ' active' : ''); ds.appendChild(dot);
         });
         tr.onscroll = () => {
-          const ai = Math.round(tr.scrollLeft / Math.max(1, tr.firstChild?.offsetWidth || 240));
+          const stride = Math.max(1, (tr.firstChild?.offsetWidth || 240) + 16);
+          const ai = Math.max(0, Math.min(photos.length - 1, Math.round(tr.scrollLeft / stride)));
           ds.querySelectorAll('.p-dot').forEach((d, i) => d.classList.toggle('active', i === ai));
         };
       }
@@ -3318,25 +4118,33 @@
     function backToCreator() {
       AudioEngine.stop(); FxCanvas.stop();
       if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+      if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
       activeGift = null;
+      document.body.classList.remove('preview-mode');
       document.body.setAttribute('data-theme', state.theme);
       $('surpriseView').classList.add('hidden');
       $('creatorView').classList.remove('hidden');
+      LiveTracker.setPage('creator', '');
+      initWallet().then(() => updateCreditUI());
       updateCreditUI();
       window.scrollTo(0, 0);
     }
 
     AudioEngine.onTick = () => {
       const p = AudioEngine.playing;
+      const el = AudioEngine.el;
+      const hasDur = el && Number.isFinite(el.duration) && el.duration > 0;
       $('btnTestAudio').textContent = p ? '❚❚' : '▶';
       $('testEq').classList.toggle('playing', p);
-      $('testSub').textContent = (AudioEngine.el && p) ? `${fmtSec(AudioEngine.el.currentTime)} / ${fmtSec(AudioEngine.el.duration || 0)}` : (p ? 'Playing preview...' : 'Tap play to test song');
+      $('testSub').textContent = (el && (p || AudioEngine.paused))
+        ? `${fmtSec(el.currentTime)} / ${hasDur ? fmtSec(el.duration) : '--:--'}`
+        : (p ? 'Playing preview...' : (AudioEngine.paused ? 'Paused' : 'Tap play to test song'));
       $('vinylDisc').classList.toggle('playing', p);
       $('btnVPlay').textContent = p ? '❚❚' : '▶';
       $('btnVMute').textContent = AudioEngine.muted ? '🔇' : '🔊';
-      $('vinylFill').style.width = (AudioEngine.el && AudioEngine.el.duration)
-        ? `${Math.min(100, (AudioEngine.el.currentTime / AudioEngine.el.duration) * 100)}%`
-        : (p ? '55%' : '0%');
+      $('vinylFill').style.width = hasDur
+        ? `${Math.min(100, (el.currentTime / el.duration) * 100)}%`
+        : (p ? '55%' : (AudioEngine.paused ? $('vinylFill').style.width || '25%' : '0%'));
     };
 
     /* ========================
@@ -3352,10 +4160,12 @@
         if (res.ok) gift = await res.json();
       } catch (e) {}
       if (!gift) {
-        try { gift = JSON.parse(localStorage.getItem(`dilse_${id}`) || 'null'); } catch (e) {}
+        try { gift = JSON.parse(lsGet(`dilse_${id}`, 'null')); } catch (e) {}
       }
-      if (gift) openSurprise(gift, false);
-      else {
+      if (gift) {
+        LiveTracker.recordGiftOpen(id, gift);
+        openSurprise(gift, false);
+      } else {
         showStage('stageError');
         $('btnErrRetry').onclick = () => loadById(id);
       }
@@ -3370,7 +4180,7 @@
       $('btnMakeOwn').onclick = () => {
         const ref = activeGift?.senderRefCode || '';
         const target = ref ? `${getBaseAppUrl()}?ref=${encodeURIComponent(ref)}` : getBaseAppUrl();
-        if (ref && !localStorage.getItem(LS_KEYS.uid)) {
+        if (ref && !lsGet(LS_KEYS.uid, '')) {
           location.href = target;
           return;
         }
@@ -3381,21 +4191,31 @@
         if (location.search) history.replaceState(null, '', getBaseAppUrl());
         backToCreator();
       };
-      $('btnVPlay').onclick = () => { if (AudioEngine.playing) AudioEngine.stop(); else if (activeGift) AudioEngine.play(activeGift); };
+      $('btnVPlay').onclick = () => {
+        if (AudioEngine.playing) AudioEngine.pause();
+        else AudioEngine.resume(activeGift);
+      };
       $('btnVMute').onclick = () => AudioEngine.toggleMute();
 
-      // Auto refresh wallet balance when returning from UPI app
+      // Auto refresh wallet balance & admin stats when returning to tab
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && !new URLSearchParams(location.search).get('id')) {
-          syncWalletFromCloud(false, false);
+        if (!document.hidden) {
+          if (!new URLSearchParams(location.search).get('id') && walletReadyPromise) {
+            syncWalletFromCloud(false, false);
+          }
+          if (adminUnlocked && adminActiveTab === 'live' && !$('adminModal').classList.contains('hidden')) {
+            loadAdminLiveStats();
+          }
         }
       });
 
       const params = new URLSearchParams(location.search);
       const id = params.get('id');
       if (id) {
+        LiveTracker.start('surprise', id);
         loadById(id);
       } else {
+        LiveTracker.start('creator', '');
         initWallet();
         if (params.get('admin') === '1') openAdminModal();
       }
@@ -3403,4 +4223,3 @@
   </script>
 </body>
 </html>
-```
