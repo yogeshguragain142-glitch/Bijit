@@ -179,7 +179,7 @@
     .studio-wrap {
       max-width: 640px;
       margin: 0 auto;
-      padding: calc(14px + var(--safe-top)) 14px calc(108px + var(--safe-bottom));
+      padding: calc(14px + var(--safe-top)) 14px calc(114px + var(--safe-bottom));
     }
 
     .studio-header {
@@ -188,41 +188,122 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 15px 16px;
+      padding: 13px 15px;
       border-radius: var(--radius-xl);
       background: linear-gradient(145deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       box-shadow: 0 14px 36px rgba(0,0,0,0.32);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
     }
     .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #210a15;
-      font-size: 20px;
+      font-size: 19px;
       box-shadow: 0 8px 20px var(--accent-glow);
+      flex-shrink: 0;
     }
     .brand h1 {
       margin: 0;
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 23px;
+      font-size: 21px;
       line-height: 1.1;
     }
     .brand p {
-      margin: 1px 0 0;
-      font-size: 11.5px;
+      margin: 2px 0 0;
+      font-size: 11px;
       color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      display: inline-block;
+    }
+
+    .credit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 200, 107, 0.55);
+      background: linear-gradient(135deg, rgba(243, 200, 107, 0.2), rgba(255, 143, 177, 0.16));
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+      transition: transform 0.15s ease;
+    }
+    .credit-pill:active { transform: scale(0.95); }
+    .credit-pill.empty {
+      border-color: rgba(251, 113, 133, 0.65);
+      background: rgba(244, 63, 94, 0.22);
+      color: #fecdd3;
+    }
+    .credit-pill .plus {
+      background: var(--accent);
+      color: #210a15;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    /* Quick 3-Plan Banner */
+    .offer-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .offer-chip {
+      padding: 8px 6px;
+      border-radius: 13px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      text-align: center;
+      font-size: 10.5px;
+      line-height: 1.25;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .offer-chip strong {
+      display: block;
+      font-size: 11.5px;
+      color: var(--accent);
+      margin-bottom: 1px;
+    }
+    .offer-chip.highlight {
+      background: linear-gradient(145deg, rgba(243, 200, 107, 0.16), rgba(255, 143, 177, 0.12));
+      border-color: rgba(243, 200, 107, 0.42);
     }
 
     .cloud-badge {
@@ -426,6 +507,7 @@
       transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
     .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #210a15;
@@ -440,6 +522,11 @@
       background: linear-gradient(135deg, #25D366, #128C7E);
       color: #fff;
       box-shadow: 0 8px 20px rgba(37, 211, 102, 0.32);
+    }
+    .btn-upi {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.36);
     }
     .btn-danger {
       background: rgba(244, 63, 94, 0.16);
@@ -621,7 +708,7 @@
       max-width: 640px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 0.9fr 1.5fr;
+      grid-template-columns: 0.85fr 1.55fr;
       gap: 10px;
     }
 
@@ -1037,25 +1124,28 @@
       padding: 8px;
     }
 
-    /* Modals & Toast */
+    /* Modals & Credits / Admin Styles */
     .modal-bg {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(8, 4, 8, 0.82);
+      background: rgba(8, 4, 8, 0.84);
       backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
+      overflow-y: auto;
     }
     .modal-box {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
       background: linear-gradient(160deg, #271222 0%, #140812 100%);
       border: 1px solid rgba(255,255,255,0.22);
       border-radius: 22px;
-      padding: 20px 18px;
+      padding: 18px 16px;
       box-shadow: 0 26px 66px rgba(0,0,0,0.68);
     }
     .link-box {
@@ -1066,10 +1156,107 @@
       font-size: 11.5px;
       word-break: break-all;
       color: var(--accent);
-      margin: 10px 0;
+      margin: 8px 0;
       max-height: 76px;
       overflow-y: auto;
     }
+    .bal-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(243, 200, 107, 0.18), rgba(255, 143, 177, 0.14));
+      border: 1px solid rgba(243, 200, 107, 0.4);
+      margin: 10px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bal-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 13px;
+      background: rgba(0,0,0,0.34);
+      margin-bottom: 12px;
+    }
+    .modal-tabs-3 { grid-template-columns: repeat(3, 1fr); }
+    .modal-tab {
+      min-height: 39px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal-tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #210a15;
+    }
+    .plan-box {
+      padding: 13px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.16);
+      margin-bottom: 10px;
+    }
+    .upi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: rgba(0,0,0,0.38);
+      border: 1px dashed rgba(243, 200, 107, 0.45);
+      font-size: 12px;
+      margin: 8px 0;
+    }
+    .order-item {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.32);
+      border: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .status-pending { background: rgba(251, 191, 36, 0.2); color: #fde68a; }
+    .status-approved { background: rgba(52, 211, 153, 0.2); color: #a7f3d0; }
+    .status-rejected { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      margin: 12px 0 8px;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.14);
+    }
+
     .lightbox-img {
       max-width: 92vw;
       max-height: 70dvh;
@@ -1082,9 +1269,9 @@
     #toast {
       position: fixed;
       left: 50%;
-      bottom: calc(82px + var(--safe-bottom));
+      bottom: calc(86px + var(--safe-bottom));
       transform: translateX(-50%) translateY(16px);
-      z-index: 130;
+      z-index: 150;
       padding: 9px 16px;
       border-radius: 999px;
       background: rgba(16, 8, 16, 0.94);
@@ -1095,7 +1282,7 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
-      max-width: 90vw;
+      max-width: 92vw;
       text-align: center;
       box-shadow: 0 10px 26px rgba(0,0,0,0.5);
     }
@@ -1115,18 +1302,34 @@
   <main id="creatorView" class="view-layer">
     <div class="studio-wrap">
       <header class="studio-header">
-        <div class="brand">
+        <div class="brand" id="brandTap" title="DilSe">
           <div class="brand-logo">✨</div>
           <div>
             <h1>DilSe ✨</h1>
-            <p>Create a magical surprise link for your special one</p>
+            <p><span class="live-dot"></span><span>Live Surprise Creator</span></p>
           </div>
         </div>
-        <div id="topCloudBadge" class="cloud-badge live">
-          <span class="dot"></span>
-          <span>Firebase Ready</span>
-        </div>
+        <button type="button" id="btnCreditPill" class="credit-pill">
+          <span id="pillText">🎁 2 Free</span>
+          <span class="plus">+</span>
+        </button>
       </header>
+
+      <!-- 3-Plan Quick Strip -->
+      <div class="offer-strip">
+        <button type="button" class="offer-chip" data-open-wallet="buy">
+          <strong>🎁 2 Free Trial</strong>
+          Pehle 2 gift free
+        </button>
+        <button type="button" class="offer-chip highlight" data-open-wallet="buy">
+          <strong>₹10 = 5 Gifts</strong>
+          Sirf ₹2 per surprise
+        </button>
+        <button type="button" class="offer-chip" data-open-wallet="refer">
+          <strong>🤝 Refer = +3</strong>
+          Har dost par 3 free
+        </button>
+      </div>
 
       <nav class="step-tabs" id="stepTabs">
         <button type="button" class="step-tab active" data-step="1"><strong>1</strong>Details</button>
@@ -1287,11 +1490,12 @@
       <!-- STEP 4: Summary -->
       <section class="card pane hidden" data-pane="4">
         <h2 class="card-title">✨ Ready to Create Surprise</h2>
-        <p class="card-sub">Preview the full magic or generate your shareable WhatsApp link.</p>
+        <p class="card-sub">Preview free mein dekhein, phir 1 credit se WhatsApp link generate karein.</p>
         <div id="summaryBox" style="padding:13px; border-radius:14px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.12); font-size:13px; line-height:1.7; margin-bottom:14px;"></div>
         <div style="display:flex; flex-direction:column; gap:9px;">
-          <button type="button" class="btn btn-secondary" id="btnSummaryPreview">👁 Preview Full Surprise</button>
+          <button type="button" class="btn btn-secondary" id="btnSummaryPreview">👁 Preview Full Surprise (Free)</button>
           <button type="button" class="btn btn-primary" id="btnSummaryGen">🎁 Generate Surprise Link</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnOpenWalletStep4">💳 Get Credits (₹10 = 5) / 🤝 Refer (+3)</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btnReset">↺ Start Fresh</button>
         </div>
         <div style="margin-top:12px;">
@@ -1303,7 +1507,7 @@
     <div class="sticky-bar">
       <div class="sticky-inner">
         <button type="button" class="btn btn-secondary" id="btnBarPreview">👁 Preview</button>
-        <button type="button" class="btn btn-primary" id="btnBarGen">🎁 Generate Surprise Link</button>
+        <button type="button" class="btn btn-primary" id="btnBarGen">🎁 Generate (1 Credit)</button>
       </div>
     </div>
   </main>
@@ -1439,6 +1643,166 @@
     </div>
   </section>
 
+  <!-- ========================
+       CREDITS / ₹10 PACK / REFER MODAL
+       ======================== -->
+  <div id="walletModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h3 class="font-serif" style="margin:0; font-size:21px;">🎁 Credits &amp; Offers</h3>
+        <button type="button" id="btnWalletClose" class="btn btn-secondary btn-sm">✕</button>
+      </div>
+
+      <div class="bal-card">
+        <div>
+          <div style="font-size:11px; color:var(--muted);">Available Surprise Credits</div>
+          <div class="bal-num" id="walletBal">2</div>
+          <div style="font-size:11px; color:rgba(255,240,235,0.85);" id="walletSub">Used: 0 • Refers: 0</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+          <button type="button" id="btnRefreshBal" class="btn btn-secondary btn-sm">↻ Refresh</button>
+          <button type="button" id="btnCopyUid" class="btn btn-secondary btn-sm" style="font-size:10px;">ID: ...</button>
+        </div>
+      </div>
+
+      <div id="walletWarnBanner" class="notice-warn hidden" style="margin-bottom:10px;">
+        Aapke 2 free trial credits khatam ho gaye hain! Naya surprise generate karne ke liye <strong>₹10 mein 5 credits</strong> lein ya kisi dost ko refer karke <strong>3 free credits</strong> paayein.
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab active" data-wtab="buy">💳 ₹10 = 5 Gifts</button>
+        <button type="button" class="modal-tab" data-wtab="refer">🤝 Refer = +3 Free</button>
+      </div>
+
+      <!-- TAB 1: BUY ₹10 = 5 CREDITS -->
+      <div id="wPaneBuy">
+        <div class="plan-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:15px; color:var(--accent);">5 Surprise Credits Pack</strong>
+            <span class="size-pill" style="font-size:12px;">₹10 ONLY</span>
+          </div>
+          <div class="hint" style="margin-bottom:10px;">Sirf ₹2 per gift! GPay, PhonePe, Paytm ya FamPay se ₹10 pay karein aur apna 12-digit UTR daal kar verify karwayein.</div>
+
+          <a id="btnPayUpi" class="btn btn-upi" style="width:100%; margin-bottom:8px;">📲 Pay ₹10 via UPI App</a>
+
+          <div class="upi-row">
+            <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">UPI: <strong id="upiDisplay"></strong></span>
+            <button type="button" id="btnCopyUpi" class="btn btn-secondary btn-sm">Copy</button>
+          </div>
+          <div id="upiConfigWarn" class="notice-warn hidden" style="margin-bottom:8px;">
+            ⚠️ Admin Note: Code mein <code>APP_CONFIG.UPI_ID</code> apni asli UPI ID se replace karein.
+          </div>
+
+          <div class="field" style="margin-top:10px; margin-bottom:8px;">
+            <label for="inpUtr">Payment UTR / Transaction ID (12 digits)</label>
+            <input id="inpUtr" class="input" type="text" placeholder="e.g. 436512345678" maxlength="30" />
+          </div>
+          <button type="button" id="btnSubmitOrder" class="btn btn-primary" style="width:100%; margin-bottom:8px;">✅ Request 5 Credits</button>
+          <div class="hint" style="text-align:center; margin-bottom:6px;">Screenshot bhejne ke liye WhatsApp chuno:</div>
+          <div class="row-2" style="gap:7px;">
+            <a id="btnPayWa" class="btn btn-wa btn-sm" target="_blank" rel="noopener" style="width:100%; min-height:38px;">💬 WA 1 (6901437800)</a>
+            <a id="btnPayWa2" class="btn btn-wa btn-sm" target="_blank" rel="noopener" style="width:100%; min-height:38px;">💬 WA 2 (9957319686)</a>
+          </div>
+        </div>
+
+        <div class="divider">Ya Redeem Code lagao</div>
+        <div style="display:flex; gap:7px; margin-bottom:10px;">
+          <input id="inpRedeemCode" class="input" type="text" placeholder="DILSE-XXXX" style="text-transform:uppercase; min-height:42px;" maxlength="20" />
+          <button type="button" id="btnApplyCode" class="btn btn-secondary" style="flex-shrink:0; min-height:42px;">Apply</button>
+        </div>
+
+        <div id="myOrdersWrap" class="hidden">
+          <div class="divider">Aapke Payment Requests</div>
+          <div id="myOrdersList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: REFER & EARN (+3 FREE) -->
+      <div id="wPaneRefer" class="hidden">
+        <div class="plan-box" style="text-align:center;">
+          <div style="font-size:34px; margin-bottom:4px;">🤝🎁</div>
+          <h4 class="font-serif" style="margin:0 0 5px; font-size:20px; color:var(--accent);">1 Refer = 3 Free Credits!</h4>
+          <p class="hint" style="margin:0 0 12px;">
+            Apna link doston ko WhatsApp par bhejo. Jaise hi koi naya dost aapke link se pehli baar DilSe kholega, usko <strong>2 Free Trial</strong> aur aapko <strong>+3 Free Credits</strong> turant milenge!
+          </p>
+          <div id="refLinkBox" class="link-box" style="text-align:left;"></div>
+          <div class="row-2" style="margin-bottom:8px;">
+            <button type="button" id="btnCopyRef" class="btn btn-secondary">📋 Copy Link</button>
+            <a id="btnShareRefWa" class="btn btn-wa" target="_blank" rel="noopener">💚 WhatsApp Share</a>
+          </div>
+          <div class="hint">Bonus tip: Jo surprise link aap partner ko bhejte ho, uske neeche "Create Your Own" button bhi automatically aapka referral link ban jaata hai!</div>
+        </div>
+
+        <div class="row-2">
+          <div class="order-item" style="text-align:center; margin:0;">
+            <strong style="display:block; font-size:18px; color:var(--accent);" id="refCountStat">0</strong>
+            <span style="color:var(--muted);">Friends Joined</span>
+          </div>
+          <div class="order-item" style="text-align:center; margin:0;">
+            <strong style="display:block; font-size:18px; color:#a7f3d0;" id="refEarnedStat">+0</strong>
+            <span style="color:var(--muted);">Free Credits Earned</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================
+       HIDDEN ADMIN PANEL (Logo 5x tap or ?admin=1)
+       ======================== -->
+  <div id="adminModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <h3 class="font-serif" style="margin:0; font-size:20px;">🛠️ DilSe Admin Panel</h3>
+        <button type="button" id="btnAdminClose" class="btn btn-secondary btn-sm">✕</button>
+      </div>
+
+      <div id="adminLockBox">
+        <div class="field">
+          <label for="inpAdminPin">Enter Admin PIN</label>
+          <input id="inpAdminPin" class="input" type="password" inputmode="numeric" placeholder="••••" />
+        </div>
+        <button type="button" id="btnAdminLogin" class="btn btn-primary" style="width:100%;">Unlock Admin Panel</button>
+        <div class="hint" style="margin-top:8px;">Default PIN code <code>APP_CONFIG.ADMIN_PIN</code> mein set hai — launch se pehle badal lena.</div>
+      </div>
+
+      <div id="adminDash" class="hidden">
+        <div class="modal-tabs modal-tabs-3">
+          <button type="button" class="modal-tab active" data-atab="orders">Orders</button>
+          <button type="button" class="modal-tab" data-atab="codes">Codes</button>
+          <button type="button" class="modal-tab" data-atab="manual">Manual</button>
+        </div>
+
+        <div id="aPaneOrders">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:12px; color:var(--muted);" id="adminOrderSummary">Loading orders...</span>
+            <button type="button" id="btnAdminReload" class="btn btn-secondary btn-sm">↻ Reload</button>
+          </div>
+          <div id="adminOrdersList" style="max-height:52dvh; overflow-y:auto;"></div>
+        </div>
+
+        <div id="aPaneCodes" class="hidden">
+          <button type="button" id="btnGenCode" class="btn btn-primary" style="width:100%; margin-bottom:10px;">+ Generate 5-Credit Code (₹10)</button>
+          <div id="adminCodesList" style="max-height:50dvh; overflow-y:auto;"></div>
+        </div>
+
+        <div id="aPaneManual" class="hidden">
+          <div class="plan-box">
+            <div class="field">
+              <label for="inpManUid">User ID (e.g. u-xxxxx)</label>
+              <input id="inpManUid" class="input" type="text" placeholder="u-..." />
+            </div>
+            <div class="field">
+              <label for="inpManCredits">Add Credits</label>
+              <input id="inpManCredits" class="input" type="number" min="1" max="100" value="5" />
+            </div>
+            <button type="button" id="btnManAdd" class="btn btn-primary" style="width:100%;">+ Add Credits to User</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Share Modal -->
   <div id="shareModal" class="modal-bg hidden">
     <div class="modal-box">
@@ -1452,6 +1816,7 @@
         <button type="button" id="btnOpenGift" class="btn btn-primary">✨ Open Preview</button>
       </div>
       <a id="btnSendWa" class="btn btn-wa" target="_blank" rel="noopener" style="width:100%; margin-bottom:8px;">💚 Send on WhatsApp</a>
+      <div id="shareCreditNote" class="notice-ok hidden"></div>
       <div id="shareNotice" class="notice-warn hidden"></div>
       <div style="display:flex; gap:8px; margin-top:10px;">
         <button type="button" id="btnModalNew" class="btn btn-secondary btn-sm" style="flex:1;">+ Create New</button>
@@ -1471,17 +1836,31 @@
 
   <script>
     /* ============================================================
-       IMPORTANT CONFIG (sanitized automatically before REST calls)
+       IMPORTANT CONFIG — UPI ID, WhatsApp Numbers & Admin PIN
        ============================================================ */
     const APP_CONFIG = {
       FIREBASE_DB_URL: "https://hello-c-c013a-default-rtdb.asia-southeast1.firebasedatabase.app",
       DB_PATH: "surprises",
       MAX_AUDIO_BYTES: 1800000, // 1.8 MB max for Base64 phone audio upload
-      MAX_PHOTOS: 4
+      MAX_PHOTOS: 4,
+
+      // Monetization & Referral Rules
+      INITIAL_FREE_CREDITS: 2,   // Pehle 2 trial free
+      PACK_PRICE_INR: 10,        // ₹10
+      PACK_CREDITS: 5,           // 5 credits
+      REFERRAL_BONUS: 3,         // 1 refer = 3 free credits
+
+      // Client Payment Details
+      UPI_ID: "Jogesh1@fam",
+      UPI_NAME: "DilSe Surprise",
+      OWNER_WHATSAPP: "916901437800",   // Pehla WhatsApp number
+      OWNER_WHATSAPP_2: "919957319686", // Dusra WhatsApp number
+      ADMIN_PIN: "2580"                 // Logo par 5 baar tap karke ya ?admin=1 se khulega
     };
 
     const getDbBase = () => (APP_CONFIG.FIREBASE_DB_URL || '').trim().replace(/\/:null\/?$/i, '').replace(/\/+$/, '');
-    const dbEndpoint = (id) => `${getDbBase()}/${APP_CONFIG.DB_PATH}/${encodeURIComponent(id)}.json`;
+    const dbUrl = (path) => `${getDbBase()}/${path}.json`;
+    const dbEndpoint = (id) => dbUrl(`${APP_CONFIG.DB_PATH}/${encodeURIComponent(id)}`);
 
     /* ========================
        SECURITY HELPERS (XSS / URL)
@@ -1522,16 +1901,545 @@
       return d.length === 10 ? '91' + d : d;
     }
 
-    function genShortId() {
+    function genShortId(prefix = 'ds-') {
       const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
-      let out = 'ds-';
+      let out = prefix;
       for (let i = 0; i < 7; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function genCode(prefix = 'DILSE-', len = 4) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = prefix;
+      for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
       return out;
     }
 
     function fmtSec(s) {
       const n = Math.max(0, Math.floor(s || 0));
       return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+    }
+
+    /* ========================
+       USER WALLET, CREDITS & REFERRALS
+       ======================== */
+    const LS_KEYS = {
+      uid: 'dilse_uid',
+      user: 'dilse_user_cache',
+      refClaimed: 'dilse_ref_claimed',
+      myOrders: 'dilse_my_orders'
+    };
+
+    let userWallet = {
+      uid: '',
+      refCode: '',
+      credits: APP_CONFIG.INITIAL_FREE_CREDITS,
+      used: 0,
+      refCount: 0,
+      referredBy: '',
+      createdAt: 0
+    };
+
+    function saveWalletCache() {
+      try { localStorage.setItem(LS_KEYS.user, JSON.stringify(userWallet)); } catch (e) {}
+    }
+
+    function getMyOrderIds() {
+      try { return JSON.parse(localStorage.getItem(LS_KEYS.myOrders) || '[]'); } catch (e) { return []; }
+    }
+
+    function addMyOrderId(oid) {
+      const list = getMyOrderIds();
+      if (!list.includes(oid)) {
+        list.unshift(oid);
+        try { localStorage.setItem(LS_KEYS.myOrders, JSON.stringify(list.slice(0, 15))); } catch (e) {}
+      }
+    }
+
+    function getBaseAppUrl() {
+      return `${location.origin}${location.pathname}`;
+    }
+
+    function getReferralLink() {
+      return `${getBaseAppUrl()}?ref=${encodeURIComponent(userWallet.refCode)}`;
+    }
+
+    function updateCreditUI() {
+      const c = Math.max(0, Number(userWallet.credits) || 0);
+      const pill = $('btnCreditPill');
+      const pillText = $('pillText');
+      pill.classList.toggle('empty', c === 0);
+      if (c > 0) {
+        pillText.textContent = `🎁 ${c} ${c === 1 ? 'Credit' : 'Credits'}`;
+      } else {
+        pillText.textContent = '🔒 0 Credits';
+      }
+
+      const barBtn = $('btnBarGen');
+      const sumBtn = $('btnSummaryGen');
+      if (c > 0) {
+        barBtn.textContent = `🎁 Generate (1/${c})`;
+        sumBtn.textContent = `🎁 Generate Surprise Link (1 Credit)`;
+      } else {
+        barBtn.textContent = '🔓 ₹10 / Refer to Unlock';
+        sumBtn.textContent = '🔓 Unlock Credits (₹10 = 5 / Refer +3)';
+      }
+
+      $('walletBal').textContent = String(c);
+      $('walletSub').textContent = `Used: ${userWallet.used || 0} • Refers: ${userWallet.refCount || 0}`;
+      $('btnCopyUid').textContent = `ID: ${userWallet.uid || '...'}`;
+      $('walletWarnBanner').classList.toggle('hidden', c > 0);
+      $('refCountStat').textContent = String(userWallet.refCount || 0);
+      $('refEarnedStat').textContent = `+${(userWallet.refCount || 0) * APP_CONFIG.REFERRAL_BONUS}`;
+
+      const refUrl = getReferralLink();
+      $('refLinkBox').textContent = refUrl;
+      const refWaText = `Hey! DilSe app se apne partner ke liye romantic surprise link banao (balloons + song + Polaroid photos) ❤️\nPehle 2 gift bilkul FREE hain! Yahan se try karo:\n${refUrl}`;
+      $('btnShareRefWa').href = `https://wa.me/?text=${encodeURIComponent(refWaText)}`;
+
+      const upiId = (APP_CONFIG.UPI_ID || 'yourname@upi').trim();
+      $('upiDisplay').textContent = upiId;
+      $('upiConfigWarn').classList.toggle('hidden', upiId !== 'yourname@upi');
+      const safeUpiPa = encodeURIComponent(upiId).replace(/%40/g, '@');
+      const upiHref = `upi://pay?pa=${safeUpiPa}&pn=${encodeURIComponent(APP_CONFIG.UPI_NAME)}&am=${APP_CONFIG.PACK_PRICE_INR}&cu=INR&tn=${encodeURIComponent('DilSe-' + (userWallet.uid || 'user'))}`;
+      $('btnPayUpi').href = upiHref;
+
+      const ownerWa1 = formatWaDigits(APP_CONFIG.OWNER_WHATSAPP);
+      const ownerWa2 = formatWaDigits(APP_CONFIG.OWNER_WHATSAPP_2);
+      const utr = ($('inpUtr')?.value || '').trim();
+      const payMsg = `Hi! Maine DilSe 5-Credits pack ke liye ₹${APP_CONFIG.PACK_PRICE_INR} pay kiye hain.\nUser ID: ${userWallet.uid}\nUTR: ${utr || '(screenshot attached)'}\nPlease credits add kar dijiye 🙏`;
+      $('btnPayWa').href = ownerWa1 ? `https://wa.me/${ownerWa1}?text=${encodeURIComponent(payMsg)}` : `https://wa.me/?text=${encodeURIComponent(payMsg)}`;
+      if ($('btnPayWa2')) {
+        $('btnPayWa2').classList.toggle('hidden', !ownerWa2);
+        if (ownerWa2) $('btnPayWa2').href = `https://wa.me/${ownerWa2}?text=${encodeURIComponent(payMsg)}`;
+      }
+    }
+
+    async function initWallet() {
+      const urlRef = (new URLSearchParams(location.search).get('ref') || '').trim().toUpperCase();
+      let uid = '';
+      let isNewDevice = false;
+      try { uid = localStorage.getItem(LS_KEYS.uid) || ''; } catch (e) {}
+
+      if (!uid) {
+        isNewDevice = true;
+        uid = genShortId('u-');
+        userWallet = {
+          uid,
+          refCode: genCode('R-', 5),
+          credits: APP_CONFIG.INITIAL_FREE_CREDITS,
+          used: 0,
+          refCount: 0,
+          referredBy: '',
+          createdAt: Date.now()
+        };
+        try { localStorage.setItem(LS_KEYS.uid, uid); } catch (e) {}
+        saveWalletCache();
+      } else {
+        try {
+          const cached = JSON.parse(localStorage.getItem(LS_KEYS.user) || 'null');
+          if (cached && cached.uid === uid) userWallet = { ...userWallet, ...cached };
+          else userWallet.uid = uid;
+          if (!userWallet.refCode) userWallet.refCode = genCode('R-', 5);
+        } catch (e) {
+          userWallet.uid = uid;
+          userWallet.refCode = genCode('R-', 5);
+        }
+      }
+      updateCreditUI();
+
+      // Sync with Firebase
+      await syncWalletFromCloud(isNewDevice);
+
+      // Process Referral Bonus if new user came via ?ref=CODE
+      if (urlRef && isNewDevice && !localStorage.getItem(LS_KEYS.refClaimed)) {
+        await processReferralArrival(urlRef);
+      }
+      // Clean ?ref= from URL bar softly so reload doesn't look messy
+      if (urlRef && !new URLSearchParams(location.search).get('id')) {
+        try { history.replaceState(null, '', getBaseAppUrl()); } catch (e) {}
+      }
+    }
+
+    async function syncWalletFromCloud(createIfMissing = false, showToast = false) {
+      if (!userWallet.uid) return;
+      try {
+        const res = await fetch(dbUrl(`users/${encodeURIComponent(userWallet.uid)}`));
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && typeof remote === 'object') {
+          const prevCredits = Number(userWallet.credits) || 0;
+          userWallet = {
+            ...userWallet,
+            ...remote,
+            uid: userWallet.uid,
+            credits: Number(remote.credits ?? userWallet.credits) || 0,
+            used: Number(remote.used ?? userWallet.used) || 0,
+            refCount: Number(remote.refCount ?? userWallet.refCount) || 0
+          };
+          saveWalletCache();
+          // Ensure referral code mapping exists
+          if (userWallet.refCode) {
+            fetch(dbUrl(`referrals/${encodeURIComponent(userWallet.refCode)}`), {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ uid: userWallet.uid })
+            }).catch(() => {});
+          }
+          if (showToast) {
+            if (userWallet.credits > prevCredits) {
+              FxCanvas.burst(34, 0.35);
+              toast(`🎉 +${userWallet.credits - prevCredits} Credits add ho gaye!`);
+            } else {
+              toast(`Balance synced: ${userWallet.credits} Credits`);
+            }
+          }
+        } else if (createIfMissing || !remote) {
+          await fetch(dbUrl(`users/${encodeURIComponent(userWallet.uid)}`), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(userWallet)
+          });
+          await fetch(dbUrl(`referrals/${encodeURIComponent(userWallet.refCode)}`), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ uid: userWallet.uid })
+          });
+          if (showToast) toast(`Balance synced: ${userWallet.credits} Credits`);
+        }
+      } catch (e) {
+        if (showToast) toast('Offline — network check karein');
+      }
+      updateCreditUI();
+    }
+
+    async function processReferralArrival(refCode) {
+      if (!refCode || refCode === userWallet.refCode) return;
+      try {
+        const mapRes = await fetch(dbUrl(`referrals/${encodeURIComponent(refCode)}`));
+        if (!mapRes.ok) return;
+        const mapData = await mapRes.json();
+        const refUid = mapData?.uid;
+        if (!refUid || refUid === userWallet.uid) return;
+
+        // Check duplicate device reward
+        const dupRes = await fetch(dbUrl(`users/${encodeURIComponent(refUid)}/referredUsers/${encodeURIComponent(userWallet.uid)}`));
+        const already = dupRes.ok ? await dupRes.json() : null;
+        if (already) {
+          try { localStorage.setItem(LS_KEYS.refClaimed, '1'); } catch (e) {}
+          return;
+        }
+
+        // Fetch referrer latest wallet & award +3 credits
+        const refRes = await fetch(dbUrl(`users/${encodeURIComponent(refUid)}`));
+        if (!refRes.ok) return;
+        const refUser = await refRes.json();
+        if (!refUser) return;
+
+        await fetch(dbUrl(`users/${encodeURIComponent(refUid)}/referredUsers/${encodeURIComponent(userWallet.uid)}`), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Date.now())
+        });
+        await fetch(dbUrl(`users/${encodeURIComponent(refUid)}`), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            credits: (Number(refUser.credits) || 0) + APP_CONFIG.REFERRAL_BONUS,
+            refCount: (Number(refUser.refCount) || 0) + 1
+          })
+        });
+
+        userWallet.referredBy = refCode;
+        saveWalletCache();
+        await fetch(dbUrl(`users/${encodeURIComponent(userWallet.uid)}`), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ referredBy: refCode })
+        });
+        try { localStorage.setItem(LS_KEYS.refClaimed, '1'); } catch (e) {}
+        toast('🎁 Welcome! Aapke dost ko +3 free credits mile & aapko 2 free trial!');
+      } catch (e) {}
+    }
+
+    async function deductOneCredit() {
+      userWallet.credits = Math.max(0, (Number(userWallet.credits) || 0) - 1);
+      userWallet.used = (Number(userWallet.used) || 0) + 1;
+      saveWalletCache();
+      updateCreditUI();
+      try {
+        await fetch(dbUrl(`users/${encodeURIComponent(userWallet.uid)}`), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ credits: userWallet.credits, used: userWallet.used })
+        });
+      } catch (e) {}
+    }
+
+    function openWalletModal(tab = 'buy') {
+      updateCreditUI();
+      setWalletTab(tab);
+      $('walletModal').classList.remove('hidden');
+      syncWalletFromCloud(false, false);
+      renderMyOrders();
+    }
+
+    function setWalletTab(tab) {
+      document.querySelectorAll('#walletModal .modal-tab').forEach(b => b.classList.toggle('active', b.dataset.wtab === tab));
+      $('wPaneBuy').classList.toggle('hidden', tab !== 'buy');
+      $('wPaneRefer').classList.toggle('hidden', tab !== 'refer');
+    }
+
+    async function submitPaymentOrder() {
+      const utr = $('inpUtr').value.trim().replace(/\s+/g, '');
+      if (utr.length < 8) {
+        toast('Valid 12-digit UTR / Transaction ID daalein!');
+        $('inpUtr').focus();
+        return;
+      }
+      const btn = $('btnSubmitOrder');
+      btn.disabled = true; btn.textContent = 'Submitting...';
+      const oid = genShortId('ord-');
+      const order = {
+        id: oid,
+        userId: userWallet.uid,
+        utr,
+        amount: APP_CONFIG.PACK_PRICE_INR,
+        credits: APP_CONFIG.PACK_CREDITS,
+        status: 'pending',
+        createdAt: Date.now()
+      };
+      try {
+        const res = await fetch(dbUrl(`orders/${encodeURIComponent(oid)}`), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(order)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        addMyOrderId(oid);
+        $('inpUtr').value = '';
+        updateCreditUI();
+        renderMyOrders();
+        toast('Request bhej diya! Verify hote hi +5 credits mil jayenge 🎉');
+      } catch (e) {
+        toast('Network error — dobara try karein ya WhatsApp par screenshot bhejein.');
+      } finally {
+        btn.disabled = false; btn.textContent = '✅ Request 5 Credits';
+      }
+    }
+
+    async function renderMyOrders() {
+      const ids = getMyOrderIds();
+      const wrap = $('myOrdersWrap'), list = $('myOrdersList');
+      if (!ids.length) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+      list.innerHTML = '';
+      for (const oid of ids.slice(0, 5)) {
+        try {
+          const res = await fetch(dbUrl(`orders/${encodeURIComponent(oid)}`));
+          if (!res.ok) continue;
+          const o = await res.json();
+          if (!o) continue;
+          const div = document.createElement('div');
+          div.className = 'order-item';
+          const cls = o.status === 'approved' ? 'status-approved' : o.status === 'rejected' ? 'status-rejected' : 'status-pending';
+          div.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>₹${escapeHtml(o.amount)} → ${escapeHtml(o.credits)} Credits</strong>
+              <span class="status-pill ${cls}">${escapeHtml(String(o.status || 'pending').toUpperCase())}</span>
+            </div>
+            <div style="color:var(--muted); font-size:11px; margin-top:2px;">UTR: ${escapeHtml(o.utr)}</div>`;
+          list.appendChild(div);
+        } catch (e) {}
+      }
+    }
+
+    async function applyRedeemCode() {
+      const code = $('inpRedeemCode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      if (!code || code.length < 4) { toast('Sahi redeem code daalein!'); return; }
+      const btn = $('btnApplyCode'); btn.disabled = true; btn.textContent = '...';
+      try {
+        const res = await fetch(dbUrl(`codes/${encodeURIComponent(code)}`));
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        if (!data) { toast('Invalid code — dobara check karein.'); return; }
+        if (data.used) { toast('Ye code pehle hi use ho chuka hai!'); return; }
+
+        const bonus = Number(data.credits) || APP_CONFIG.PACK_CREDITS;
+        await fetch(dbUrl(`codes/${encodeURIComponent(code)}`), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ used: true, usedBy: userWallet.uid, usedAt: Date.now() })
+        });
+        await syncWalletFromCloud(false, false);
+        userWallet.credits = (Number(userWallet.credits) || 0) + bonus;
+        saveWalletCache();
+        await fetch(dbUrl(`users/${encodeURIComponent(userWallet.uid)}`), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ credits: userWallet.credits })
+        });
+        $('inpRedeemCode').value = '';
+        updateCreditUI();
+        FxCanvas.burst(40, 0.42);
+        toast(`🎉 Code Applied! +${bonus} Credits add ho gaye!`);
+      } catch (e) {
+        toast('Code verify nahi ho paaya — internet check karein.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Apply';
+      }
+    }
+
+    /* ========================
+       ADMIN PANEL (Approve ₹10 Orders & Generate Redeem Codes)
+       ======================== */
+    let adminUnlocked = false;
+    function openAdminModal() {
+      $('adminModal').classList.remove('hidden');
+      $('adminLockBox').classList.toggle('hidden', adminUnlocked);
+      $('adminDash').classList.toggle('hidden', !adminUnlocked);
+      if (adminUnlocked) loadAdminOrders();
+    }
+
+    function setAdminTab(tab) {
+      document.querySelectorAll('#adminModal .modal-tab').forEach(b => b.classList.toggle('active', b.dataset.atab === tab));
+      $('aPaneOrders').classList.toggle('hidden', tab !== 'orders');
+      $('aPaneCodes').classList.toggle('hidden', tab !== 'codes');
+      $('aPaneManual').classList.toggle('hidden', tab !== 'manual');
+      if (tab === 'orders') loadAdminOrders();
+      if (tab === 'codes') loadAdminCodes();
+    }
+
+    async function loadAdminOrders() {
+      const box = $('adminOrdersList');
+      box.innerHTML = '<div class="hint">Loading...</div>';
+      try {
+        const res = await fetch(dbUrl('orders'));
+        const data = (res.ok ? await res.json() : null) || {};
+        const arr = Object.values(data).sort((a, b) => {
+          if (a.status === 'pending' && b.status !== 'pending') return -1;
+          if (b.status === 'pending' && a.status !== 'pending') return 1;
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+        const pendingCount = arr.filter(x => x.status === 'pending').length;
+        $('adminOrderSummary').textContent = `Pending: ${pendingCount} • Total: ${arr.length}`;
+        if (!arr.length) { box.innerHTML = '<div class="hint">Abhi koi payment request nahi hai.</div>'; return; }
+        box.innerHTML = '';
+        arr.forEach(o => {
+          const div = document.createElement('div'); div.className = 'order-item';
+          const cls = o.status === 'approved' ? 'status-approved' : o.status === 'rejected' ? 'status-rejected' : 'status-pending';
+          div.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong>₹${escapeHtml(o.amount)} → +${escapeHtml(o.credits)} Credits</strong>
+              <span class="status-pill ${cls}">${escapeHtml(String(o.status || 'pending').toUpperCase())}</span>
+            </div>
+            <div style="font-size:11px; color:var(--muted); margin:3px 0;">User: <strong>${escapeHtml(o.userId)}</strong><br/>UTR: <strong>${escapeHtml(o.utr)}</strong></div>
+            ${o.status === 'pending' ? `
+              <div style="display:flex; gap:7px; margin-top:7px;">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-act="approve" data-oid="${escapeHtml(o.id)}">✓ Approve (+${escapeHtml(o.credits)})</button>
+                <button type="button" class="btn btn-danger btn-sm" data-act="reject" data-oid="${escapeHtml(o.id)}">Reject</button>
+              </div>` : ''}`;
+          box.appendChild(div);
+        });
+        box.querySelectorAll('[data-act]').forEach(btn => {
+          btn.onclick = () => handleAdminOrder(btn.dataset.oid, btn.dataset.act, data[btn.dataset.oid]);
+        });
+      } catch (e) {
+        box.innerHTML = '<div class="notice-warn">Orders load karne mein error aaya.</div>';
+      }
+    }
+
+    async function handleAdminOrder(oid, action, order) {
+      if (!order) return;
+      try {
+        if (action === 'approve') {
+          const uRes = await fetch(dbUrl(`users/${encodeURIComponent(order.userId)}`));
+          const uData = (uRes.ok ? await uRes.json() : null) || { credits: 0, used: 0, refCount: 0 };
+          const nextCredits = (Number(uData.credits) || 0) + (Number(order.credits) || APP_CONFIG.PACK_CREDITS);
+          await fetch(dbUrl(`users/${encodeURIComponent(order.userId)}`), {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ credits: nextCredits })
+          });
+          await fetch(dbUrl(`orders/${encodeURIComponent(oid)}`), {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: 'approved', approvedAt: Date.now() })
+          });
+          if (order.userId === userWallet.uid) await syncWalletFromCloud(false, false);
+          toast(`Approved! +${order.credits} credits added to ${order.userId}`);
+        } else {
+          await fetch(dbUrl(`orders/${encodeURIComponent(oid)}`), {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: 'rejected' })
+          });
+          toast('Order rejected.');
+        }
+        loadAdminOrders();
+      } catch (e) {
+        toast('Error updating order.');
+      }
+    }
+
+    async function loadAdminCodes() {
+      const box = $('adminCodesList');
+      box.innerHTML = '<div class="hint">Loading...</div>';
+      try {
+        const res = await fetch(dbUrl('codes'));
+        const data = (res.ok ? await res.json() : null) || {};
+        const arr = Object.entries(data).map(([k, v]) => ({ code: k, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        if (!arr.length) { box.innerHTML = '<div class="hint">Abhi koi redeem code nahi banaya hai.</div>'; return; }
+        box.innerHTML = '';
+        arr.slice(0, 20).forEach(c => {
+          const div = document.createElement('div'); div.className = 'order-item';
+          div.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong style="font-size:13.5px; color:var(--accent);">${escapeHtml(c.code)}</strong>
+              <span class="status-pill ${c.used ? 'status-rejected' : 'status-approved'}">${c.used ? 'USED' : 'ACTIVE (+' + escapeHtml(c.credits) + ')'}</span>
+            </div>
+            ${!c.used ? `<div style="display:flex; gap:6px; margin-top:6px;">
+              <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-ccopy="${escapeHtml(c.code)}">Copy Code</button>
+              <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Thank you for ₹${APP_CONFIG.PACK_PRICE_INR} payment! ❤️\nAapka DilSe 5-Credit Redeem Code:\n${c.code}\n(App mein Credits -> Apply Code mein paste karein)`)}">WhatsApp</a>
+            </div>` : `<div style="font-size:10.5px; color:var(--muted);">Used by: ${escapeHtml(c.usedBy || '-')}</div>`}`;
+          box.appendChild(div);
+        });
+        box.querySelectorAll('[data-ccopy]').forEach(b => b.onclick = () => copyText(b.dataset.ccopy));
+      } catch (e) {
+        box.innerHTML = '<div class="notice-warn">Codes load karne mein error.</div>';
+      }
+    }
+
+    async function generateRedeemCode() {
+      const code = genCode('DILSE-', 4);
+      try {
+        await fetch(dbUrl(`codes/${encodeURIComponent(code)}`), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ credits: APP_CONFIG.PACK_CREDITS, used: false, createdAt: Date.now() })
+        });
+        copyText(code);
+        toast(`Code Ready & Copied: ${code}`);
+        loadAdminCodes();
+      } catch (e) { toast('Code save nahi ho paaya.'); }
+    }
+
+    async function manualAddCredits() {
+      const uid = $('inpManUid').value.trim();
+      const add = Math.max(1, Number($('inpManCredits').value) || 5);
+      if (!uid) { toast('User ID daalein!'); return; }
+      try {
+        const res = await fetch(dbUrl(`users/${encodeURIComponent(uid)}`));
+        const u = (res.ok ? await res.json() : null) || { credits: 0, used: 0, refCount: 0 };
+        await fetch(dbUrl(`users/${encodeURIComponent(uid)}`), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ credits: (Number(u.credits) || 0) + add })
+        });
+        if (uid === userWallet.uid) await syncWalletFromCloud(false, false);
+        $('inpManUid').value = '';
+        toast(`+${add} credits added to ${uid}!`);
+      } catch (e) { toast('Error adding credits.'); }
     }
 
     /* ========================
@@ -1617,14 +2525,8 @@
        AUDIO ENGINE
        ======================== */
     const AudioEngine = {
-      ctx: null,
-      synthTimer: null,
-      progTimer: null,
-      el: null,
-      playing: false,
-      muted: false,
-      step: 0,
-      onTick: null,
+      ctx: null, synthTimer: null, progTimer: null, el: null,
+      playing: false, muted: false, step: 0, onTick: null,
 
       ensureCtx() {
         if (!this.ctx) {
@@ -1644,10 +2546,8 @@
         g.gain.setValueAtTime(0.0005, t);
         g.gain.linearRampToValueAtTime(vol, t + 0.04);
         g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-        o.connect(g);
-        g.connect(this.ctx.destination);
-        o.start(t);
-        o.stop(t + dur + 0.04);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(t); o.stop(t + dur + 0.04);
       },
 
       chime(freq = 660) {
@@ -1663,9 +2563,7 @@
         if ((cfg.audioSource === 'upload' || (cfg.audioSource === 'url' && isSafeHttpUrl(src))) && src) {
           try {
             const a = new Audio(src);
-            a.loop = true;
-            a.muted = this.muted;
-            a.volume = 0.05;
+            a.loop = true; a.muted = this.muted; a.volume = 0.05;
             a.addEventListener('loadedmetadata', () => {
               if (startSec > 0 && a.duration && startSec < a.duration) a.currentTime = startSec;
             });
@@ -1677,8 +2575,7 @@
               let v = 0.05;
               const fi = setInterval(() => {
                 if (!this.el || v >= 0.85) { clearInterval(fi); return; }
-                v += 0.08;
-                this.el.volume = Math.min(0.85, v);
+                v += 0.08; this.el.volume = Math.min(0.85, v);
               }, 75);
               this.startProg();
               if (this.onTick) this.onTick();
@@ -1773,8 +2670,7 @@
         this.loopStart();
       },
       stop() {
-        this.running = false;
-        this.list = [];
+        this.running = false; this.list = [];
         if (this.raf) { cancelAnimationFrame(this.raf); this.raf = null; }
         if (this.ctx) this.ctx.clearRect(0, 0, this.c.width, this.c.height);
       },
@@ -1843,7 +2739,7 @@
     const getTheme = (id) => THEMES.find(t => t.id === id) || THEMES[0];
     const toast = (msg) => {
       const el = $('toast'); el.textContent = msg; el.classList.add('show');
-      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2800);
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 3000);
     };
 
     function copyText(str) {
@@ -1866,14 +2762,15 @@
 
     let state = defaultState();
     let activeGift = null, isPreview = false, taps = 0, enteredPin = '', hugCount = 0;
-    let typeTimer = null, shareUrl = '';
+    let typeTimer = null, shareUrl = '', isGenerating = false;
+    let logoTapCount = 0, logoTapTimer = null;
 
     /* ========================
        CREATOR STUDIO
        ======================== */
     function initCreator() {
       renderThemes(); renderTemplates(); renderPhotos(); renderTunes(); renderFx();
-      syncForm(); bindCreator(); updateSummary();
+      syncForm(); bindCreator(); updateSummary(); updateCreditUI();
     }
 
     function goStep(n) {
@@ -2023,7 +2920,8 @@
         <div><strong>To:</strong> ${escapeHtml(state.partner || '(enter name)')} • <strong>From:</strong> ${escapeHtml(state.sender || '(enter name)')}</div>
         <div><strong>Photos:</strong> ${state.photos.length} Polaroid(s)</div>
         <div><strong>Song:</strong> 🎵 ${escapeHtml(state.songLabel)} (starts ${state.startSec}s)</div>
-        <div><strong>Lock:</strong> ${state.lockType === 'none' ? 'None' : state.lockType === 'pin' ? '4-Digit PIN' : 'Secret Question'}</div>`;
+        <div><strong>Lock:</strong> ${state.lockType === 'none' ? 'None' : state.lockType === 'pin' ? '4-Digit PIN' : 'Secret Question'}</div>
+        <div><strong>Credits Left:</strong> <span style="color:var(--accent); font-weight:700;">${userWallet.credits}</span> (1 credit per link)</div>`;
     }
 
     function compressImage(file) {
@@ -2048,6 +2946,15 @@
     }
 
     async function generateSurpriseLink() {
+      if (isGenerating) return;
+
+      // Credit Gate: check balance first!
+      if ((Number(userWallet.credits) || 0) <= 0) {
+        toast('Free trials khatam! ₹10 mein 5 credits ya Refer se +3 free lein.');
+        openWalletModal('buy');
+        return;
+      }
+
       readForm();
       if (!state.partner || !state.sender) {
         toast('Partner aur apna naam zaroor daalo!');
@@ -2055,14 +2962,26 @@
       }
       if (AudioEngine.playing) AudioEngine.stop();
 
-      const id = genShortId();
-      const payload = { ...state, createdAt: Date.now() };
+      isGenerating = true;
+      const barBtn = $('btnBarGen'), sumBtn = $('btnSummaryGen');
+      barBtn.disabled = true; sumBtn.disabled = true;
+      barBtn.textContent = 'Saving...'; sumBtn.textContent = 'Saving...';
+
+      const id = genShortId('ds-');
+      const payload = {
+        ...state,
+        senderRefCode: userWallet.refCode || '',
+        createdBy: userWallet.uid || '',
+        createdAt: Date.now()
+      };
       const isLocalFile = location.protocol === 'file:' || location.href.startsWith('about:');
       shareUrl = `${location.origin}${location.pathname}?id=${encodeURIComponent(id)}`;
 
       let badgeText = 'Live Cloud Link Ready (Firebase)';
       let badgeLive = true;
       let noticeText = '';
+      let creditNote = '';
+      let deducted = false;
 
       try {
         const res = await fetch(dbEndpoint(id), {
@@ -2073,23 +2992,35 @@
         if (res.status === 401 || res.status === 403) {
           badgeLive = false;
           badgeText = 'Rules Blocked (Local Demo)';
-          noticeText = '⚠️ Firebase Rules error (401/403). Please publish {"rules":{".read":true,".write":true}} in your Realtime Database Rules tab.';
+          noticeText = '⚠️ Firebase Rules error (401/403). Please publish {"rules":{".read":true,".write":true}} in your Realtime Database Rules tab. Credit nahi kaata gaya.';
           localStorage.setItem(`dilse_${id}`, JSON.stringify(payload));
         } else if (!res.ok) {
           throw new Error('HTTP ' + res.status);
-        } else if (isLocalFile) {
-          noticeText = 'ℹ️ You are opening this locally. Upload index.html to GitHub Pages so your partner can open the link smoothly.';
+        } else {
+          await deductOneCredit();
+          deducted = true;
+          creditNote = `✓ 1 Credit use hua • Ab ${userWallet.credits} Credits bache hain. (Dost ko refer karke +3 Free paayein!)`;
+          if (isLocalFile) {
+            noticeText = 'ℹ️ You are opening this locally. Upload index.html to GitHub Pages so your partner can open the link smoothly.';
+          }
         }
       } catch (err) {
         badgeLive = false;
         badgeText = 'Offline demo only — not live on other phones';
-        noticeText = '⚠️ Network error while saving to Firebase. Saved locally for preview only.';
+        noticeText = '⚠️ Network error while saving to Firebase. Credit nahi kaata gaya — internet aane par dobara generate karein.';
         try { localStorage.setItem(`dilse_${id}`, JSON.stringify(payload)); } catch (e) {}
+      } finally {
+        isGenerating = false;
+        barBtn.disabled = false; sumBtn.disabled = false;
+        updateCreditUI();
       }
 
       $('shareLinkBox').textContent = shareUrl;
       $('modalCloudBadge').classList.toggle('live', badgeLive);
       $('modalCloudText').textContent = badgeText;
+      const cnEl = $('shareCreditNote');
+      cnEl.classList.toggle('hidden', !deducted);
+      cnEl.textContent = creditNote;
       const nEl = $('shareNotice');
       nEl.classList.toggle('hidden', !noticeText);
       nEl.textContent = noticeText;
@@ -2097,12 +3028,56 @@
       const waMsg = `Hey ${payload.partner} ❤️ Maine tumhare liye ek special surprise banaya hai! Sound ON karke open karna:\n${shareUrl}`;
       $('btnSendWa').href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
       $('shareModal').classList.remove('hidden');
+      if (deducted) FxCanvas.burst(34, 0.36);
     }
 
     function bindCreator() {
       document.querySelectorAll('.step-tab').forEach(b => b.onclick = () => goStep(b.dataset.step));
       document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goStep(b.dataset.go));
       $('inpMsg').oninput = e => { state.message = e.target.value; $('charCount').textContent = `${e.target.value.length} chars`; };
+
+      // Wallet & Offer Triggers
+      $('btnCreditPill').onclick = () => openWalletModal((userWallet.credits > 0) ? 'refer' : 'buy');
+      $('btnOpenWalletStep4').onclick = () => openWalletModal((userWallet.credits > 0) ? 'refer' : 'buy');
+      document.querySelectorAll('[data-open-wallet]').forEach(b => b.onclick = () => openWalletModal(b.dataset.openWallet));
+      $('btnWalletClose').onclick = () => $('walletModal').classList.add('hidden');
+      $('walletModal').onclick = e => { if (e.target === $('walletModal')) $('walletModal').classList.add('hidden'); };
+      document.querySelectorAll('#walletModal .modal-tab').forEach(b => b.onclick = () => setWalletTab(b.dataset.wtab));
+      $('btnRefreshBal').onclick = () => { syncWalletFromCloud(false, true); renderMyOrders(); };
+      $('btnCopyUid').onclick = () => copyText(userWallet.uid);
+      $('btnCopyUpi').onclick = () => copyText(APP_CONFIG.UPI_ID);
+      $('inpUtr').oninput = () => updateCreditUI();
+      $('btnSubmitOrder').onclick = submitPaymentOrder;
+      $('btnApplyCode').onclick = applyRedeemCode;
+      $('btnCopyRef').onclick = () => copyText(getReferralLink());
+
+      // Hidden Admin Trigger (Tap DilSe logo 5 times quickly)
+      $('brandTap').onclick = () => {
+        logoTapCount++;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2200);
+        if (logoTapCount >= 5) {
+          logoTapCount = 0;
+          openAdminModal();
+        }
+      };
+      $('btnAdminClose').onclick = () => $('adminModal').classList.add('hidden');
+      $('adminModal').onclick = e => { if (e.target === $('adminModal')) $('adminModal').classList.add('hidden'); };
+      $('btnAdminLogin').onclick = () => {
+        if ($('inpAdminPin').value.trim() === String(APP_CONFIG.ADMIN_PIN)) {
+          adminUnlocked = true;
+          $('inpAdminPin').value = '';
+          $('adminLockBox').classList.add('hidden');
+          $('adminDash').classList.remove('hidden');
+          loadAdminOrders();
+        } else {
+          toast('Wrong Admin PIN!');
+        }
+      };
+      document.querySelectorAll('#adminModal .modal-tab').forEach(b => b.onclick = () => setAdminTab(b.dataset.atab));
+      $('btnAdminReload').onclick = loadAdminOrders;
+      $('btnGenCode').onclick = generateRedeemCode;
+      $('btnManAdd').onclick = manualAddCredits;
 
       $('inpPhoto').onchange = async e => {
         const f = e.target.files?.[0]; if (!f) return;
@@ -2347,6 +3322,7 @@
       document.body.setAttribute('data-theme', state.theme);
       $('surpriseView').classList.add('hidden');
       $('creatorView').classList.remove('hidden');
+      updateCreditUI();
       window.scrollTo(0, 0);
     }
 
@@ -2389,13 +3365,40 @@
       FxCanvas.init();
       initCreator();
       $('btnBackEdit').onclick = backToCreator;
-      $('btnMakeOwn').onclick = () => { if (location.search) history.replaceState(null, '', location.origin + location.pathname); backToCreator(); };
-      $('btnErrCreate').onclick = () => { if (location.search) history.replaceState(null, '', location.origin + location.pathname); backToCreator(); };
+
+      // Viral referral loop: receiver clicking "Create Your Own" credits original sender!
+      $('btnMakeOwn').onclick = () => {
+        const ref = activeGift?.senderRefCode || '';
+        const target = ref ? `${getBaseAppUrl()}?ref=${encodeURIComponent(ref)}` : getBaseAppUrl();
+        if (ref && !localStorage.getItem(LS_KEYS.uid)) {
+          location.href = target;
+          return;
+        }
+        if (location.search) history.replaceState(null, '', getBaseAppUrl());
+        backToCreator();
+      };
+      $('btnErrCreate').onclick = () => {
+        if (location.search) history.replaceState(null, '', getBaseAppUrl());
+        backToCreator();
+      };
       $('btnVPlay').onclick = () => { if (AudioEngine.playing) AudioEngine.stop(); else if (activeGift) AudioEngine.play(activeGift); };
       $('btnVMute').onclick = () => AudioEngine.toggleMute();
 
-      const id = new URLSearchParams(location.search).get('id');
-      if (id) loadById(id);
+      // Auto refresh wallet balance when returning from UPI app
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !new URLSearchParams(location.search).get('id')) {
+          syncWalletFromCloud(false, false);
+        }
+      });
+
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      if (id) {
+        loadById(id);
+      } else {
+        initWallet();
+        if (params.get('admin') === '1') openAdminModal();
+      }
     });
   </script>
 </body>
